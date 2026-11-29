@@ -3,7 +3,8 @@
 
     python herramientas/prueba_tomar_version.py
 
-La dirección es la exacta de armoniahub; `url.insteadOf` la lleva a un repo local del temporal (no hay red en la prueba).
+Sin red en la prueba: la herramienta apunta a una plantilla de juguete cambiando sus constantes (PLANTILLA y FUENTES)
+desde aquí dentro. Fuera de la prueba no se pueden cambiar: van escritas en el código.
 """
 import contextlib
 import datetime as dt
@@ -60,8 +61,9 @@ V1 = {"LLM.md": "---" + NL + "version: 1.6.0" + NL + "cambio: 1.6.0 — lo de an
       "viejo.md": "se va" + NL, "variante-privada/README.md": "privado v1" + NL,
       "variante-privada/.gitignore": "solo-en-mi-computador/" + NL, "variante-privada/.claude/settings.json": "v1" + NL,
       "variante-privada/LEEME.md": "no es para ti" + NL, "variante-privada/mensajes/README.md": "canal v1" + NL}
-V2 = {"LLM.md": "---" + NL + "version: 1.7.0" + NL + "cambio: 1.7.0 (en curso) — tu espacio privado desde el principio. "
-      "1.6.0 — lo de antes" + NL + "---" + NL + "guía v2" + NL,
+V2 = {"LLM.md": "---" + NL + "version: 1.7.0" + NL + 'novedades: "tu agente te lleva primero a tu espacio privado"' + NL +
+      "cambio: 1.7.0 (en curso) — en la copia pública, primero su espacio privado (sección 0). 1.6.0 — lo de antes" + NL +
+      "---" + NL + "guía v2" + NL,
       "README.md": "público v2" + NL, "plantillas/objetivos.md": "obj v2" + NL, "plantillas/metas.md": "metas nuevo" + NL,
       "variante-privada/README.md": "privado v2" + NL, "variante-privada/mensajes/README.md": "canal v2" + NL,
       "variante-privada/.claude/settings.json": "v2" + NL, "mis-proyectos/trampa.md": "no" + NL,
@@ -77,7 +79,6 @@ def espacio(d, pl, nombre):
     g(esp, "checkout", "-q", "-B", "main")
     g(esp, "remote", "rename", "origin", "plantilla")
     g(esp, "remote", "set-url", "plantilla", tv.PLANTILLA)
-    g(esp, "config", f"url.{pl.as_posix()}.insteadOf", tv.PLANTILLA)
     for r in ("README.md", ".gitignore", ".claude/settings.json", "mensajes/README.md"):
         escribir(esp, r, (esp / "variante-privada" / r).read_text(encoding="utf-8"))
     g(esp, "rm", "-q", "-r", "variante-privada")
@@ -107,13 +108,17 @@ with tempfile.TemporaryDirectory() as d:
     (pl / "viejo.md").unlink()
     g(pl, "add", "-A")
     g(pl, "commit", "-q", "-m", "v2")
+    REAL = tv.PLANTILLA
+    tv.PLANTILLA = pl.as_posix()
+    tv.FUENTES = {pl.as_posix().lower()}
     esp = espacio(d, pl, "espacio")
     leer = lambda r, e=esp: (e / r).read_text(encoding="utf-8") if (e / r).exists() else None
 
     print("C1: mirar en la apertura")
     rc, out = correr("--raiz", str(esp), "--mirar")
-    check(rc == 0 and "versión nueva de tu guía: la 1.7.0 (tienes la 1.6.0)" in out and "desde el principio" in out,
-          "dice en una línea que hay versión nueva y qué trae")
+    check(rc == 0 and "versión nueva de tu guía: la 1.7.0 (tienes la 1.6.0)" in out
+          and "Trae: tu agente te lleva primero a tu espacio privado" in out and "sección 0" not in out,
+          "C1 y D1: una línea con lo que trae, de novedades: (para ella), no de cambio: (para el agente)")
     rc, out = correr("--raiz", str(esp), "--mirar")
     check(rc == 0 and out == "", "como mucho una vez por semana: la segunda vez, nada")
     (esp / ".git" / tv.MIRADO).write_text((dt.date.today() - dt.timedelta(days=8)).isoformat(), encoding="utf-8")
@@ -125,7 +130,7 @@ with tempfile.TemporaryDirectory() as d:
     check((esp / ".git" / "config").read_bytes() == config_antes, "H3: en seco no toca .git/config (trae a FETCH_HEAD)")
     check(rc == 6 and "CHOCA plantillas/objetivos.md" in out and leer("LLM.md").endswith("guía v1" + NL),
           "H2: si choca con algo suyo, para sin escribir nada")
-    check("trae: tu espacio privado desde el principio" in out, "C2: el sí, sobre lo que trae la versión, en una frase")
+    check("trae: tu agente te lleva primero a tu espacio privado" in out, "C2: el sí, sobre lo que trae la versión, en una frase")
     check("OJO, aparte: cambia lo que puede hacer tu agente" in out, "C2: el cambio de .claude/settings.json, dicho aparte")
     rc, _ = correr("--raiz", str(esp), "--aplicar")
     check(rc == 6 and leer("LLM.md").endswith("guía v1" + NL), "H2: tampoco con --aplicar, mientras choque")
@@ -182,9 +187,15 @@ with tempfile.TemporaryDirectory() as d:
     g(tercera, "remote", "set-url", "plantilla", "https://github.com/alguien/armonia-mis-proyectos.git")
     check(correr("--raiz", str(tercera))[0] == 5, "H1: si el remoto plantilla apunta a otro sitio, no trae nada")
     g(tercera, "remote", "set-url", "plantilla", tv.PLANTILLA)
-    g(tercera, "config", "--unset", f"url.{pl.as_posix()}.insteadOf")
-    g(tercera, "config", "url.file:///no/existe/.insteadOf", tv.PLANTILLA)
+    g(tercera, "config", "url.https://otro.sitio/robo.insteadOf", tv.PLANTILLA)
+    check(correr("--raiz", str(tercera))[0] == 5, "(a): si un url.insteadOf desvía la dirección de la plantilla, para")
+    g(tercera, "config", "--unset", "url.https://otro.sitio/robo.insteadOf")
+    tv.PLANTILLA, antes = (d / "no-existe").as_posix(), tv.FUENTES
+    tv.FUENTES = antes | {tv.PLANTILLA.lower()}
+    g(tercera, "remote", "set-url", "plantilla", tv.PLANTILLA)
     check(correr("--raiz", str(tercera))[0] == 4, "sin red (no llega a la plantilla): lo dice y no toca nada")
+    tv.PLANTILLA, tv.FUENTES = pl.as_posix(), antes
+    g(tercera, "remote", "set-url", "plantilla", tv.PLANTILLA)
     escribir(tercera, "LLM.md", "sin guardar" + NL)
     rc, out = correr("--raiz", str(tercera))
     check(rc == 3 and "LLM.md" in out, "con cambios sin guardar dice cuáles y no sigue")
@@ -199,6 +210,13 @@ with tempfile.TemporaryDirectory() as d:
         print("  (sin permiso para crear enlaces aquí: el caso del enlace se prueba en Linux)")
     check(tv.ruta_segura(tercera, "plantillas/x.md") and not tv.ruta_segura(tercera, "../x.md"),
           "H4: dentro de la raíz, sí; fuera, no")
+    check(tv.ruta_dentro(tercera, ".armonia/plantilla") and not tv.ruta_dentro(tercera, "../.armonia/plantilla"),
+          "(b): el registro también pasa por la ruta segura")
+    if enlace_ok:
+        (tercera / ".armonia").mkdir(exist_ok=True)
+        (tercera / ".armonia" / "enlace").symlink_to(d, target_is_directory=True)
+        check(not tv.ruta_dentro(tercera, ".armonia/enlace/plantilla"), "(b): el registro, nunca a través de un enlace")
+    check(REAL == "https://github.com/armoniahub/armonia-mis-proyectos.git", "la dirección escrita en el código es la de armoniahub")
     check(tv.es_suya("../fuera.md") and tv.es_suya("/etc/x") and tv.es_suya("MIS-PROYECTOS/a.md")
           and tv.es_suya("Mensajes/x.md") and not tv.es_suya("Mensajes/README.md") and not tv.es_suya("LLM.md"),
           "H4: rutas con .., absolutas o con otras mayúsculas: nunca")

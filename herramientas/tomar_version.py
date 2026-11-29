@@ -90,8 +90,14 @@ def es_suya(destino: str) -> bool:
 
 
 def ruta_segura(raiz: Path, destino: str) -> bool:
-    """H4: la ruta resuelta queda dentro de la raíz y ningún tramo del camino (ni el archivo) es un enlace."""
-    if es_suya(destino):
+    """H4: la ruta no es suya, queda dentro de la raíz y ningún tramo del camino (ni el archivo) es un enlace."""
+    return not es_suya(destino) and ruta_dentro(raiz, destino)
+
+
+def ruta_dentro(raiz: Path, destino: str) -> bool:
+    """Dentro de la raíz y sin ningún enlace en el camino (también para .armonia/plantilla, el registro)."""
+    p = PurePosixPath(destino)
+    if p.is_absolute() or ".." in p.parts or not p.parts:
         return False
     actual = raiz
     for parte in PurePosixPath(destino).parts:
@@ -137,8 +143,12 @@ def version(texto: bytes | str | None) -> str:
 
 
 def lo_que_trae(texto: bytes | None) -> str:
-    """C2: lo que trae la versión, en una frase: el primer tramo de `cambio:` de la guía nueva."""
+    """C2 y D1: lo que trae la versión, en una frase PARA ELLA: el campo `novedades:` de la guía nueva. Sin él, el primer
+    tramo de `cambio:` (escrito para el agente), y el agente lo dice con sus palabras."""
     t = (texto or b"").decode("utf-8", "replace")
+    nov = re.search(r'(?m)^novedades:\s*"?(.+?)"?\s*$', t)
+    if nov:
+        return nov.group(1).strip()[:400]
     m = re.search(r"(?m)^cambio:\s*(.+)$", t)
     if not m:
         return "mejoras de la guía de tu agente"
@@ -162,6 +172,11 @@ def preparar(raiz: Path) -> tuple[str, str]:
     if escrita.returncode == 0 and not _fuente_ok(escrita.stdout):
         raise Para(5, "El remoto «plantilla» de tu espacio no apunta a la plantilla de ArmonIA "
                       f"({PLANTILLA}). No traigo nada: tu agente lo mira contigo y, si es de antes, lo pone en esa dirección.")
+    desvios = subprocess.run(["git", "config", "--get-regexp", r"^url\..*\.insteadof$"], cwd=raiz, capture_output=True,
+                             text=True, encoding="utf-8").stdout.splitlines()
+    if any(PLANTILLA.startswith(linea.split(" ", 1)[1].strip()) for linea in desvios if " " in linea):
+        raise Para(5, "Tu git tiene una regla (url.…insteadOf) que desviaría la dirección de la plantilla a otro sitio. "
+                      "No traigo nada: tu agente lo mira contigo.")
     r = subprocess.run(["git", "fetch", "-q", "--no-tags", PLANTILLA, RAMA], cwd=raiz, capture_output=True)
     if r.returncode != 0:
         raise Para(4, "No llego a la plantilla (¿sin conexión?). No he tocado nada: vuelve a probar cuando tengas red.")
@@ -258,6 +273,9 @@ def main(argv=None) -> int:
         if not ruta_segura(raiz, r):
             print(f"Ruta insegura, no escribo nada: {r}")
             return 7
+    if not ruta_dentro(raiz, REGISTRO.as_posix()):   # (b) de arquitecto-nucleo
+        print(f"Ruta insegura, no escribo nada: {REGISTRO.as_posix()}")
+        return 7
     rutas = [r for _, r in cambia] + [REGISTRO.as_posix()]
     antes = {r: ((raiz / r).read_bytes() if (raiz / r).is_file() else None) for r in rutas}
     try:   # H2: todo o nada: si algo falla a mitad, cada archivo vuelve a como estaba y no queda nada en el índice

@@ -1,6 +1,7 @@
 ---
 titulo: Mis proyectos — guía para el agente
 version: 1.7.0
+novedades: "tu agente te lleva primero a crear tu espacio privado, donde todo lo tuyo queda guardado, y desde ahora puede traerte cada versión nueva de tu guía sin tocar nada tuyo"
 firmado: "la 1.5.2, por David el 2026-11-27 (ARMO-360); la 1.7.0 espera su firma (ARMO-423). Antes: la 1.5.0, el 2026-11-24; la 1.4.0, el 2026-11-23; la 1.3, el 2026-10-07"
 corregido: 2026-10-31 — la entrada es por suscripción desde el 19-oct (sin evaluación ni espera de 2 días) y el marketplace queda declarado; corrección de hechos, sin cambio de producto
 cambio: 1.7.0 (en curso, sin publicar; ARMO-418, pieza A) — en la copia pública, primero su espacio privado (sección 0): tu primera frase lleva a crearlo, conversas pero no empiezas su rumbo ni escribes nada suyo hasta que exista, y si dice «todavía no», le dices qué pierde en una línea en cada apertura; la frase del proyecto base. 1.6.0 — tu coach de entrada (sección 9, se enciende solo con coach:): su nombre lo elige ella, la apertura de seis líneas o menos, cómo suena, cada hecho con su fuente, la hoja de su rumbo, lo que acordamos solo en su computador hasta su «sí, súbelo» y conocerla con cinco condiciones; y el mensaje tus-proyectos (regla 8). 1.5.2 — el pedido de proyecto dice para quién es y si es mayor de edad (regla 7); la vista de varios sitios dice en qué línea está lo que no lee y no da valor con lo que YAML no puede leer. 1.5.1 — el pedido de proyecto va solo por el mensaje, nunca por correo; sin espacio, primero se crea (regla 7; solo restringe: sin firma nueva). 1.5.0 — cómo hablas siempre (el porqué, la hora de lo leído, el trato aparte, parar diciendo por qué) y varios sitios a la vez (sección 8); la 1.4.0, su rumbo de la temporada (sección 7)
@@ -58,12 +59,12 @@ estaba escrito antes de la 1.7.0: lo nuevo no se escribe en la copia pública.
   `git pull` de la plantilla, porque la capa privada choca. La toma `python herramientas/tomar_version.py`.
 
 **Cuándo mirarlo.** En la apertura (sección 9), corre `python herramientas/tomar_version.py --mirar`. Mira como mucho una
-vez por semana, y sin conexión no dice nada. Si hay versión nueva, da una línea. Díselo con esa misma línea, sin más:
-*«Hay una versión nueva de tu guía: trae …. ¿La tomamos ahora o otro día?»*
+vez por semana, y sin conexión no dice nada. Si hay versión nueva, da una línea con lo que trae (del campo `novedades:`, escrito para ella). Díselo con tus
+palabras, en una frase: *«Hay una versión nueva de tu guía: trae …. ¿La tomamos ahora o otro día?»*
 
 **Cómo se toma, con su sí:**
 1. Córrelo sin nada. Te dice qué trae la versión en una frase y cuántos archivos de la plantilla cambian. Lo suyo no se
-   toca.
+   toca. (Quien publica una versión escribe su `novedades:` en la cabecera: una línea para ella, sin jerga.)
 2. **Pídele el sí sobre lo que trae**, en su idioma y con esa frase, no con nombres de archivos. Si sale **«OJO, aparte:
    cambia lo que puede hacer tu agente»**, díselo aparte y con calma: cambia `.claude/settings.json`, que decide qué
    puedes hacer tú en su espacio. Enséñale qué cambia y pídele ese sí por separado.
@@ -106,7 +107,7 @@ rumbo cuelgan dos sitios o más, le enseñas lo pendiente de todos en una sola v
 
 **Este espacio es su punto de partida y la torre de control de su portafolio.** Aquí se conoce y dibuja su mapa. Cada
 proyecto nace con **un pedido** (regla 7): ArmonIA evalúa su pedido y le contesta. Por ahora,
-David da el sí a cada pedido; más adelante, los de siempre se aprobarán solos (ARMO-423: lo de hoy, sin plazos). Lo prepara sin cobro aparte de su suscripción; cuando está
+David da el sí a cada pedido; puede que más adelante los de siempre se aprueben solos (ARMO-423: lo de hoy, sin plazos). Lo prepara sin cobro aparte de su suscripción; cuando está
 listo, le llega **un código para abrirlo** en su computador. No prometas plazos (regla 4).
 
 Díselo con estas ideas (en su idioma y a tu manera):
