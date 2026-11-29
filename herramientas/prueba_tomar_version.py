@@ -228,7 +228,8 @@ publica = json.loads((RAIZ / ".claude" / "settings.json").read_text(encoding="ut
 privada = json.loads((RAIZ / "variante-privada" / ".claude" / "settings.json").read_text(encoding="utf-8"))["permissions"]["deny"]
 LO_SUYO = ["Edit(/mis-proyectos/**)", "Edit(/solo-en-mi-computador/**)", "Edit(/objetivos.md)", "Edit(/portafolio.md)",
            "Edit(/para-david.md)", "Edit(/acordado.md)"]
-check(all(x in publica for x in LO_SUYO), "en la copia de prueba, el agente no puede escribir nada de lo suyo")
+check(all(x in publica for x in LO_SUYO), "en la copia de prueba, Edit y Write sobre lo suyo están denegados "
+      "(un cinturón: una orden de terminal no la frena; la barrera principal sigue siendo la sección 0)")
 check(not any("mis-proyectos" in x or "objetivos.md" in x for x in privada),
       "en el espacio privado sí puede (la capa privada trae su settings.json sin ese deny)")
 
