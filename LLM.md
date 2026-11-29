@@ -404,6 +404,10 @@ a la actual le queda menos de un mes, la siguiente. Usa esa misma en el paso 1, 
 
 ## 8. Varios sitios a la vez (se enciende sola)
 
+**Dónde están sus proyectos (ARMO-437).** Léelos de `solo-en-mi-computador/mis-sitios.json`, que escribe la extensión
+ArmonIA: cada repo suyo o compartido, si está en este computador y en qué carpeta. **Nunca busques en el disco.** Si falta
+uno, o el archivo no está (una extensión anterior a la 0.9.4), pregúntaselo a ella.
+
 Cuando de su rumbo cuelgan **dos sitios o más**, al empezar cada sesión le enseñas **una sola vista** con lo pendiente de
 todos, y le recomiendas a cuál ir. El trabajo de cada sitio lo sigue haciendo el agente de ese sitio, en su sitio: tú
 solo le dices dónde está lo siguiente.
