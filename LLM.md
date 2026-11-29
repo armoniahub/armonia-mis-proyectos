@@ -556,15 +556,15 @@ si hay algo nuevo o si la pide. La apertura:
   palabras de hoy. Confírmaselo en una frase. Hay dos rutas: la **estratégica** (su norte, sus motivos y su rumbo) y la
   **operativa** (lo concreto que viene a hacer hoy).
 - **Si viene a algo concreto, empieza por eso.** Al cerrar, enséñale su ruta estratégica en una línea («esto mueve tu
-  objetivo …»). **La entera, solo si la quiere ver**, así:
+  objetivo …»). **La entera, solo si la quiere ver**, así, tal cual (ya está en sus palabras):
 
   | Paso | Cuántas cosas | ¿Obligatorio? | Dónde se une con lo operativo |
   |---|---|---|---|
-  | su norte | una frase | sí | — |
-  | sus motivos | de 3 a 9 | sí | cada objetivo cita uno |
-  | su rumbo de la temporada | de 2 a 4 objetivos, con su «hecho cuando» y su tope | sí, para tener rumbo | el `sitio:` de cada objetivo: el proyecto donde se trabaja |
-  | sus metas | de 1 a 3 por objetivo | no | su número sale de ese proyecto o de ella |
-  | la revisión | cuando llega un tope, o cuando la pide | — | la hoja «Lo que no cuadra en tu rumbo» |
+  | tu norte | una frase | sí | — |
+  | tus motivos | de 3 a 9 | sí | cada objetivo nace de uno |
+  | tu rumbo de la temporada | de 2 a 4 objetivos, cada uno con cómo sabrás que está hecho y para cuándo | sí, para tener rumbo | en qué proyecto se trabaja cada objetivo |
+  | tus metas | de 1 a 3 por objetivo | no | su número sale de ese proyecto o de ti |
+  | la revisión | cuando llega una fecha, o cuando la pides | — | la hoja «Lo que no cuadra en tu rumbo» |
 - **Las metas de un rumbo ya firmado** no se las propones a mitad de la temporada: las propones en su próxima revisión
   (sección 7, paso 6). Si ella quiere cambiar una antes, puede, con su sí, como cualquier cambio de su rumbo.
 
@@ -600,6 +600,8 @@ solo la clave, la fecha y el estado, y de una meta privada, solo su por ciento.
 - **Cuándo sale:** en la revisión de su rumbo (sección 7, paso 6). Unos días antes del primer tope se lo dices en la
   apertura, y la hoja sale cuando ella quiera. Ese aviso es **la propuesta del día** de la apertura (su punto 3): no
   añadas otra. También sale cuando la pide («revisa mi rumbo»). Entre medias, nada.
+- **Antes de decir que un objetivo no tiene nada que lo mueva**, mira su `sitio:` también en `nombres-cortos.md`: un
+  nombre corto es un proyecto.
 - **Su título es «Lo que no cuadra en tu rumbo».** Enseña **solo lo que no cuadra**, cada cosa con su evidencia y tu
   recomendación, y unas letras para contestar. **La tabla es para ti:** a ella díselo con sus palabras, sin nombres de
   campos (`sitio:`, `sirve_a:`, `rumbo:`, `estado:`) ni «rol» o «sitio». Di «tu proyecto de fotos», «tus tareas», «tu
@@ -635,8 +637,9 @@ solo la clave, la fecha y el estado, y de una meta privada, solo su por ciento.
 - Cada objetivo de su `objetivos.md` lleva **`sitio:`**: la **clave** del proyecto donde se trabaja (nunca su carpeta),
   una lista si son varios, o vacío si es de lo personal. Lo propones tú y ella lo confirma.
 - **Si la clave o el nombre del proyecto nombra a un cliente o a una persona**, en `sitio:` va **un nombre corto que elige
-  ella**, sin ese nombre: `objetivos.md` se sube a su repo privado. Qué proyecto es cada nombre corto lo sabes por
-  `solo-en-mi-computador/mis-sitios.json`, que no se sube.
+  ella**, sin ese nombre: `objetivos.md` se sube a su repo privado. Qué proyecto es cada nombre corto lo apuntas tú en
+  `solo-en-mi-computador/nombres-cortos.md` (una línea por proyecto: «nombre corto: la clave»), que no se sube. La
+  extensión no toca ese archivo; `mis-sitios.json` lo reescribe ella y no guarda nombres cortos.
 - **En un rumbo ya firmado**, añadir o cambiar un `sitio:` pide su sí, como cualquier cambio de su rumbo, **sin volver a
   firmar el rumbo**.
 - La vista de sus sitios (sección 8) y la hoja lo siguen. A ese proyecto le llega su rumbo como a los de la firma: solo la
