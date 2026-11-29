@@ -38,6 +38,8 @@
 #         avance: "40%"
 orquestar: auto   # auto | encendido | apagado: varios sitios a la vez (la guía del agente, sección 8)
 coach: auto       # auto | encendido | apagado: tu coach de entrada (la guía del agente, sección 9)
+# tablero-web: AAAA-MM-DD   # solo con su sí: su tablero también en la web, cifrado a su llave (sección 9, «Su tablero»);
+#                           # sin esta línea no se sube nada; para quitarlo, bórrala
 objetivos: []
 ---
 

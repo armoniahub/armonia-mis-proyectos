@@ -519,11 +519,18 @@ mejor), quién la mide (ella), de dónde sale el número por su tipo, sin nombre
 escribe: se lo preguntas en la revisión (sección 7, paso 6), y si no lo sabe, la meta queda sin valor, sin inventarlo.
 - **Una meta de dinero, de su familia o de un cliente es `privada`:** en `objetivos.md` va solo su `id`, `clase:
   privada` y, si ella quiere, su `avance` en por ciento. Su nombre, su cifra y su fuente se quedan en su computador, en
-  `solo-en-mi-computador/metas.md`, que nunca se sube. Fuera de este espacio, como mucho sale su por ciento.
+  `solo-en-mi-computador/metas.md`, que nunca se sube (cópialo de `plantillas/metas.md` la primera vez; su `avance:` es
+  el por ciento que puede salir). Fuera de este espacio, como mucho sale su por ciento.
 - Sin nombres de otras personas ni importes en una meta `abierta`. Ante la duda, es `privada`.
 
-**Su tablero en la web** todavía no existe: llegará con una versión nueva de esta guía. Hasta entonces, su rumbo se lo
-enseñas tú en la conversación.
+**Su tablero** (ARMO-425) se pinta desde su `objetivos.md` y la vista de sus sitios (sección 8). De cada pendiente salen
+solo la clave, la fecha y el estado, y de una meta privada, solo su por ciento.
+- **En su equipo, siempre**, sin subir nada. Lo pinta la herramienta del núcleo (`cola.sh rumbo --persona {p} --usuario
+  {su carpeta}`). Si en su equipo no está, se lo enseñas tú en la conversación, con lo mismo.
+- **En la web, solo si ella lo quiere.** Escribe en su `objetivos.md` la línea `tablero-web: AAAA-MM-DD`, con la fecha de su
+  sí: es su «sí, súbelo» del tablero. Se lo explicas antes. Va cifrado a su propia llave, y nada de
+  `solo-en-mi-computador/` sale, salvo el por ciento de sus metas privadas. Para quitarlo, borra la línea. Sin esa línea
+  no se sube nada.
 
 ### La hoja de su rumbo
 
