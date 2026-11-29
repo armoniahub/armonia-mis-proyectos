@@ -221,6 +221,17 @@ with tempfile.TemporaryDirectory() as d:
           and tv.es_suya("Mensajes/x.md") and not tv.es_suya("Mensajes/README.md") and not tv.es_suya("LLM.md"),
           "H4: rutas con .., absolutas o con otras mayúsculas: nunca")
 
+print("F1 (ARQV-579): los permisos del agente en la copia de prueba y en el espacio privado")
+import json  # noqa: E402
+RAIZ = AQUI.parent
+publica = json.loads((RAIZ / ".claude" / "settings.json").read_text(encoding="utf-8"))["permissions"]["deny"]
+privada = json.loads((RAIZ / "variante-privada" / ".claude" / "settings.json").read_text(encoding="utf-8"))["permissions"]["deny"]
+LO_SUYO = ["Edit(/mis-proyectos/**)", "Edit(/solo-en-mi-computador/**)", "Edit(/objetivos.md)", "Edit(/portafolio.md)",
+           "Edit(/para-david.md)", "Edit(/acordado.md)"]
+check(all(x in publica for x in LO_SUYO), "en la copia de prueba, el agente no puede escribir nada de lo suyo")
+check(not any("mis-proyectos" in x or "objetivos.md" in x for x in privada),
+      "en el espacio privado sí puede (la capa privada trae su settings.json sin ese deny)")
+
 if FALLOS:
     print(f"FALLA prueba_tomar_version: {len(FALLOS)}")
     sys.exit(1)

@@ -3,7 +3,13 @@
     "deny": [
       "Bash(git push*)",
       "Bash(git commit*)",
-      "Read(.env*)"
+      "Read(.env*)",
+      "Edit(/mis-proyectos/**)",
+      "Edit(/solo-en-mi-computador/**)",
+      "Edit(/objetivos.md)",
+      "Edit(/portafolio.md)",
+      "Edit(/para-david.md)",
+      "Edit(/acordado.md)"
     ]
   },
   "extraKnownMarketplaces": {
