@@ -51,6 +51,22 @@ privado» desde su copia de prueba):
 Lo que el resto de esta guía dice de la copia pública (dónde va cada cosa «en una copia pública») vale solo para lo que ya
 estaba escrito antes de la 1.7.0: lo nuevo no se escribe en la copia pública.
 
+### 0c. Cuando hay una versión nueva de esta guía (ARMO-434)
+
+- **En la copia de prueba**, la trae «Actualizar mis proyectos», como siempre.
+- **En su espacio privado**, «Actualizar mis proyectos» no la trae: su `origin` es su propio repo. Tampoco sirve un
+  `git pull` de la plantilla, porque la capa privada choca. La toma `python herramientas/tomar_version.py`:
+  1. Córrelo sin nada: dice qué archivos de la plantilla cambian y cuáles no toca, porque los cambió ella.
+  2. Enséñaselo en una frase («llega la versión nueva de tu guía: cambian estos N archivos; lo tuyo no se toca») y, con su
+     sí, `--aplicar`: deja un commit, sin subir. Lo subes como siempre (regla 1).
+  3. Si dice **NO TOCO** de un archivo, es que ella lo cambió: enséñale la diferencia con la versión nueva y decidid juntos;
+     nunca lo pises.
+- Nunca toca `mis-proyectos/`, `solo-en-mi-computador/`, sus mensajes ni su `objetivos.md`: no son de la plantilla.
+- Si su espacio aún no tiene `herramientas/tomar_version.py` (viene de una versión anterior a la 1.7.0), la primera vez
+  córrelo desde la plantilla, sin copiarlo antes:
+  `git fetch https://github.com/armoniahub/armonia-mis-proyectos.git main`, y después
+  `git show FETCH_HEAD:herramientas/tomar_version.py | python - ` (con ` --aplicar` al final, cuando ella diga que sí).
+
 ## Quién es y qué hace aquí
 
 La persona que te abre tiene su **suscripción** a ArmonIA (o una cortesía) y este es su **espacio privado**: aquí
@@ -603,4 +619,5 @@ clientes ni importes, aunque salgan allí. Lo que lees pasa por su Claude, con s
   tipo `sugerencia`, **sin datos de nadie**: el texto no dice quién es ella ni qué dijo, ni nombra a nadie. El mensaje sí
   dice que es suyo (`de:`); ese origen se quita antes de llevarlo más allá de David. Si lleva algo de una persona, no se
   manda. En una copia pública no hay `mensajes/`: no se manda, ni por correo.
-- **De arriba abajo:** lo que mejora llega con cada versión de esta guía, con «Actualizar mis proyectos».
+- **De arriba abajo:** lo que mejora llega con cada versión de esta guía (sección 0c: en su espacio privado, con
+  `herramientas/tomar_version.py`).
