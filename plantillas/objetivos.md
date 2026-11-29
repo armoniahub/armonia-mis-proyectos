@@ -26,6 +26,8 @@
 #     hecho-cuando: "un resultado que se ve"
 #     tope: AAAA-MM-DD
 #     estado: abierto                    # abierto | logrado | pausado
+#     sitio: CLAVE                       # el proyecto donde se trabaja: su clave, nunca la carpeta; una lista
+#                                        # ([CLAVE-1, CLAVE-2]) si son varios; vacío si es de lo personal
 #     metas:                             # de 1 a 3 (la guía del agente, sección 9): cómo se ve que va bien
 #       - id: MT-1
 #         nombre: "en sus palabras, sin nombres de otras personas ni importes"
