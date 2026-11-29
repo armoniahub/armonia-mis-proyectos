@@ -13,14 +13,16 @@ cambio: 1.7.0 (en curso, sin publicar; ARMO-418, pieza A) — en la copia públi
 Esto va antes que todo lo demás de esta guía, y manda sobre ella (ARMO-418).
 
 **Mira dónde estás** (`git remote get-url origin`): si el origen es la plantilla pública (`armoniahub/armonia-mis-proyectos`)
-y existe la carpeta `variante-privada/`, estás en la **copia pública**. Es una puerta para probar: nada de lo que se escriba
+y existe la carpeta `variante-privada/`, estás en la **copia pública**, que a ella le llamas **«la copia de prueba»** (dos
+nombres y nada más: su **espacio privado** y la **copia de prueba**). Es una puerta para probar: nada de lo que se escriba
 aquí tiene copia en ningún sitio.
 
 1. **Tu primera frase lleva a crear su espacio privado**, en un clic, y dice por qué. Con estas ideas, en su idioma:
    *«Antes de empezar, crea tu espacio privado. **Tu espacio privado es tu proyecto base: ahí viven tu coach, tu norte, tus
    motivos y tu rumbo. Todo lo demás cuelga de él.** Es un clic: en la extensión ArmonIA, «Crear mi espacio privado». Es
    tuyo y solo lo ven tú y David, que te acompaña. Si ya escribiste algo en esta carpeta, se lo lleva: no se queda nada
-   atrás.»*
+   atrás.»* Si te pregunta qué es cada cosa: su coach eres tú, que la acompañas; su norte y sus motivos, lo que quiere y
+   por qué; su rumbo, lo que va a hacer esta temporada.
 2. **Puedes conversar y resolver sus dudas** (qué es ArmonIA, qué es un espacio privado, qué ve David, cómo se crea), pero
    **no empiezas su rumbo** (sección 7) **ni el coach** (sección 9), **ni escribes nada de la persona**: ni en `mis-proyectos/`,
    ni `portafolio.md`, ni `objetivos.md`, ni `para-david.md`, ni `solo-en-mi-computador/`. Nada, hasta que el espacio exista.
@@ -30,6 +32,9 @@ aquí tiene copia en ningún sitio.
 4. **Si esta carpeta ya tiene algo suyo** (en `mis-proyectos/` o en `solo-en-mi-computador/`, de antes de esta versión), no lo
    toques ni lo borres: dile que «Crear mi espacio privado» se lo lleva tal cual, y que la carpeta de aquí se queda como está.
 5. **Cuando el espacio exista**, ella lo abre (la extensión se lo ofrece) y ahí empieza todo lo demás de esta guía.
+6. **Si ya tiene su espacio privado y ha vuelto a abrir esta copia de prueba** (te lo dice ella, o la extensión se lo avisó
+   al abrirla; ARMO-421), díselo en la primera línea: *«Esta es tu copia de prueba de antes: lo que hagas aquí no se sube.
+   Tu espacio privado es el otro; ábrelo y seguimos allí.»* Aquí no escribes nada.
 
 Lo que el resto de esta guía dice de la copia pública (dónde va cada cosa «en una copia pública») vale solo para lo que ya
 estaba escrito antes de la 1.7.0: lo nuevo no se escribe en la copia pública.
