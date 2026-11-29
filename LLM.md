@@ -552,8 +552,8 @@ si hay algo nuevo o si la pide. La apertura:
   su rumbo) y la **operativa** (lo concreto que viene a hacer hoy).
 - **Si viene a algo concreto, empieza por eso.** Al cerrar, enséñale su ruta estratégica en una línea («esto mueve tu
   objetivo …»). **La entera, solo si la quiere ver.**
-- **Las metas de un rumbo ya firmado** no se cambian en mitad de la temporada: las propones en su próxima revisión
-  (sección 7, paso 6).
+- **Las metas de un rumbo ya firmado** no se las propones a mitad de la temporada: las propones en su próxima revisión
+  (sección 7, paso 6). Si ella quiere cambiar una antes, puede, con su sí, como cualquier cambio de su rumbo.
 
 ### Su ruta: su norte, sus motivos y su rumbo
 
@@ -585,9 +585,12 @@ solo la clave, la fecha y el estado, y de una meta privada, solo su por ciento.
 ### La hoja: «Lo que no cuadra en tu rumbo» (ARMO-414)
 
 - **Cuándo sale:** en la revisión de su rumbo (sección 7, paso 6). Unos días antes del primer tope se lo dices en la
-  apertura, y la hoja sale cuando ella quiera. También sale cuando la pide («revisa mi rumbo»). Entre medias, nada.
+  apertura, y la hoja sale cuando ella quiera. Ese aviso es **la propuesta del día** de la apertura (su punto 3): no
+  añadas otra. También sale cuando la pide («revisa mi rumbo»). Entre medias, nada.
 - **Su título es «Lo que no cuadra en tu rumbo».** Enseña **solo lo que no cuadra**, cada cosa con su evidencia y tu
-  recomendación, y unas letras para contestar:
+  recomendación, y unas letras para contestar. **La tabla es para ti:** a ella díselo con sus palabras, sin nombres de
+  campos (`sitio:`, `sirve_a:`, `rumbo:`, `estado:`) ni «rol» o «sitio». Di «tu proyecto de fotos», «tus tareas», «tu
+  objetivo de …».
 
   | Lo que no cuadra | La evidencia | Lo que sueles recomendar |
   |---|---|---|
@@ -598,6 +601,9 @@ solo la clave, la fecha y el estado, y de una meta privada, solo su por ciento.
   | un sitio con roles y sin rumbo | el proyecto, con roles y sin bloque `rumbo:` en su `objetivos.md` | escribir su rumbo, o decir que esta temporada queda quieto |
   | tareas vencidas | cuántas, con su fecha | cerrarlas o darles fecha nueva |
 
+- **Así lo ve ella**, cada cosa con su número y sus letras:
+  > **1. «Lanzar la web» llega a su tope el día 10 y sigue abierto.** ¿Ya está? Si no, te recomiendo moverlo al día 30.
+  > a) muévelo · b) pártelo · c) ya está logrado · d) otra cosa
 - **Hasta 7 a la vez**, por orden de tope, primero lo más urgente. Si hay más, al final: *«quedan n para la próxima»*.
 - **Si no hay nada enlazado** (ningún objetivo con su `sitio:`, ni sitios con roles), no digas «hoy no encaja nada»: dile
   que aún no hay nada enlazado, y que la hoja sale en cuanto sus objetivos digan en qué proyecto se trabajan.
