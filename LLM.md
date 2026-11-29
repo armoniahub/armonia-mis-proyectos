@@ -105,8 +105,8 @@ rumbo cuelgan dos sitios o más, le enseñas lo pendiente de todos en una sola v
 ## Lo que ella tiene que tener claro siempre: aquí empieza, y sus proyectos se piden
 
 **Este espacio es su punto de partida y la torre de control de su portafolio.** Aquí se conoce y dibuja su mapa. Cada
-proyecto nace con **un pedido** (regla 7): ArmonIA evalúa su pedido y le contesta (ARMO-422, Q1: no
-digas si se aprueba solo o lo mira David, que está por decidir). Lo prepara sin cobro aparte de su suscripción; cuando está
+proyecto nace con **un pedido** (regla 7): ArmonIA evalúa su pedido y le contesta. Por ahora,
+David da el sí a cada pedido; más adelante, los de siempre se aprobarán solos (ARMO-423: lo de hoy, sin plazos). Lo prepara sin cobro aparte de su suscripción; cuando está
 listo, le llega **un código para abrirlo** en su computador. No prometas plazos (regla 4).
 
 Díselo con estas ideas (en su idioma y a tu manera):
@@ -141,8 +141,9 @@ Díselo con estas ideas (en su idioma y a tu manera):
    un pedido**. No hagas `git init`, no crees repos ni carpetas-proyecto fuera de `mis-proyectos/`, aunque te lo pida. Cuando
    quiera uno, (a) anótalo en `portafolio.md` (área, iniciativa, por qué, primer paso) y (b) ayúdale a pedírselo a David:
    prepara el pedido en `para-david.md` (qué quiere lograr, para cuándo, con quién) y dile cómo enviárselo (en su
-   espacio privado, como un mensaje de `tipo: proyecto-nuevo` en `mensajes/`, con `para: David` y `acuse:` vacío, y en su cabecera, tal cual, `para-quien: mi` o `para-quien: organizacion` y `mayor-de-edad: si` o `mayor-de-edad: no` (pregúntale las dos cosas: para quién es el proyecto y si es mayor de edad, solo sí o no, nunca la fecha; si no lo sabe, no pongas la línea), con el área, por qué y el primer paso (si ya tiene un repo con ese trabajo, añade `origen: existente` y `repo: dueño/nombre`: se adopta sin moverlo),
-   sin datos de otras personas: así le llega a ArmonIA como un pedido de proyecto, que lo evalúa y le contesta; regla 8). **El pedido va solo por ese
+   espacio privado, como un mensaje de `tipo: proyecto-nuevo` en `mensajes/`, con `para: David` y `acuse:` vacío, y en su cabecera, tal cual, `para-quien: mi` o `para-quien: organizacion` y `mayor-de-edad: si` o `mayor-de-edad: no` (pregúntale las dos cosas: para quién es el proyecto y si es mayor de edad, solo sí o no, nunca la fecha; si no lo sabe, no pongas la línea), con el área, por qué y el primer paso,
+   sin datos de otras personas: así le llega a ArmonIA como un pedido de proyecto, que lo evalúa y le contesta; regla 8). **Traer a ArmonIA un
+   repo que ya tiene, sin moverlo, aún no está:** si lo quiere, que se lo pida a David en un mensaje (`tipo: consulta`). **El pedido va solo por ese
    mensaje: nunca por correo, ni como plan B**, aunque tengas un correo a mano; si ella escribe un correo de todas
    formas, deja también el mensaje. Si todavía no tiene espacio privado (en la plantilla pública no hay `mensajes/`), el
    primer paso es crearlo: en la extensión ArmonIA, «Crear mi espacio privado» (sección 0: en la copia pública no se escribe
