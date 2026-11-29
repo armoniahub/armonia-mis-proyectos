@@ -19,7 +19,7 @@ No escribe nada: la vista sale por pantalla y no se guarda. Solo usa la bibliote
                    pendientes con la línea `etiqueta: para-el-rumbo` en su cabecera
   --personal       un sitio de `clase: personal` en su firma: de él se imprime cada ítem entero (es de ella misma)
   --con-permiso    una organización cuyos ítems ella dijo que lees, esta vez: también se imprimen enteros
-  De una organización sin --con-permiso solo se dice cuántos hay y de qué fecha, sin abrir su texto.
+  De una organización sin --con-permiso solo se lee la cabecera, y se dice cuántos hay y de qué fecha.
 """
 from __future__ import annotations
 
@@ -465,6 +465,22 @@ def _es_para_el_rumbo(texto: str) -> bool:
     return False
 
 
+def _leer_cabecera(h) -> str:
+    """Solo la cabecera, línea a línea hasta el `---` que la cierra (como mucho LEER_HASTA): el texto no se toma."""
+    partes, leido = [], 0
+    while leido < LEER_HASTA:
+        linea = h.readline(LEER_HASTA - leido)
+        if not linea:
+            break
+        partes.append(linea)
+        leido += len(linea)
+        if linea.strip().lstrip("\ufeff") != "---" and len(partes) == 1:
+            break                                   # no empieza por `---`: no hay cabecera
+        if linea.strip() == "---" and len(partes) > 1:
+            break
+    return "".join(partes)
+
+
 def leer_para_el_rumbo(carpeta, entero: bool) -> list[dict] | None:
     """Los ítems pendientes de una bandeja con `etiqueta: para-el-rumbo`: su clave, su fecha y, solo si `entero`, su texto
     (sin caracteres de control, como mucho LEER_ENTERO_HASTA). None si la bandeja no se ve desde aquí (las mismas reglas
@@ -484,7 +500,7 @@ def leer_para_el_rumbo(carpeta, entero: bool) -> list[dict] | None:
             if f.name.lower() == "readme.md" or _lleva_fuera(f) or not f.is_file():
                 continue
             with f.open(encoding="utf-8", errors="replace") as h:
-                texto = h.read(LEER_ENTERO_HASTA + 1)
+                texto = h.read(LEER_ENTERO_HASTA + 1) if entero else _leer_cabecera(h)
         except (OSError, ValueError):
             continue
         cab = _cabecera(texto[:LEER_HASTA])
