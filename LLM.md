@@ -55,13 +55,30 @@ estaba escrito antes de la 1.7.0: lo nuevo no se escribe en la copia pública.
 
 - **En la copia de prueba**, la trae «Actualizar mis proyectos», como siempre.
 - **En su espacio privado**, «Actualizar mis proyectos» no la trae: su `origin` es su propio repo. Tampoco sirve un
-  `git pull` de la plantilla, porque la capa privada choca. La toma `python herramientas/tomar_version.py`:
-  1. Córrelo sin nada: dice qué archivos de la plantilla cambian y cuáles no toca, porque los cambió ella.
-  2. Enséñaselo en una frase («llega la versión nueva de tu guía: cambian estos N archivos; lo tuyo no se toca») y, con su
-     sí, `--aplicar`: deja un commit, sin subir. Lo subes como siempre (regla 1).
-  3. Si dice **NO TOCO** de un archivo, es que ella lo cambió: enséñale la diferencia con la versión nueva y decidid juntos;
-     nunca lo pises.
-- Nunca toca `mis-proyectos/`, `solo-en-mi-computador/`, sus mensajes ni su `objetivos.md`: no son de la plantilla.
+  `git pull` de la plantilla, porque la capa privada choca. La toma `python herramientas/tomar_version.py`.
+
+**Cuándo mirarlo.** En la apertura (sección 9), corre `python herramientas/tomar_version.py --mirar`. Mira como mucho una
+vez por semana, y sin conexión no dice nada. Si hay versión nueva, da una línea. Díselo con esa misma línea, sin más:
+*«Hay una versión nueva de tu guía: trae …. ¿La tomamos ahora o otro día?»*
+
+**Cómo se toma, con su sí:**
+1. Córrelo sin nada. Te dice qué trae la versión en una frase y cuántos archivos de la plantilla cambian. Lo suyo no se
+   toca.
+2. **Pídele el sí sobre lo que trae**, en su idioma y con esa frase, no con nombres de archivos. Si sale **«OJO, aparte:
+   cambia lo que puede hacer tu agente»**, díselo aparte y con calma: cambia `.claude/settings.json`, que decide qué
+   puedes hacer tú en su espacio. Enséñale qué cambia y pídele ese sí por separado.
+3. Con su sí, `--aplicar`: deja un solo commit, sin subir. Lo subes como siempre (regla 1).
+4. **Si algo CHOCA** (ella cambió un archivo que la plantilla también cambió), no se escribe nada. Pregúntale por cada
+   uno, en una frase y de uno en uno, si se queda con lo suyo o toma lo de la plantilla. Enséñale la diferencia si la
+   quiere ver. Después vuelve a correrlo entero, con `--conservar RUTA` o `--tomar RUTA` por cada uno: entra todo o nada.
+- Nunca toca `mis-proyectos/`, `solo-en-mi-computador/`, `decisiones/`, sus mensajes ni su `objetivos.md`: no son de la
+  plantilla. Solo trae de la dirección exacta de ArmonIA. Si el remoto `plantilla` de su espacio apunta a otro sitio,
+  para y te lo dice: míralo con ella.
+- **Si para:**
+  - **Sin conexión:** lo dice y no toca nada. Se mira otro día.
+  - **Con cambios sin guardar en archivos de su espacio:** dice cuáles. Guárdalos con ella, o déjalos como estaban, y
+    vuelve a correrlo.
+  - **Sin Python en su equipo:** díselo. No lo instales sin su sí. Mientras, la versión nueva espera: no se pierde nada.
 - Si su espacio aún no tiene `herramientas/tomar_version.py` (viene de una versión anterior a la 1.7.0), la primera vez
   córrelo desde la plantilla, sin copiarlo antes:
   `git fetch https://github.com/armoniahub/armonia-mis-proyectos.git main`, y después
@@ -502,6 +519,9 @@ si hay algo nuevo o si la pide. La apertura:
 - **Si llega con una pregunta, primero contestas su pregunta**; la apertura va después, o no va.
 - Lo de sus otros sitios (sección 8) y lo que tiene por enviar salen solo si hay algo nuevo o si lo pide. **Nunca un
   bloque vacío.**
+- **Una versión nueva de su guía** (sección 0c): en su espacio privado, `python herramientas/tomar_version.py --mirar`
+  antes de la apertura; mira como mucho una vez por semana. Si da una línea, va dentro del punto 3 como una cosa más que
+  le espera.
 - Sin «desde cuándo»: no es un reproche. La hora a la que leíste va al final, en una línea corta («leído a las HH:MM»).
 - **Su prueba:** que una persona que no es técnica la lea y diga, con sus palabras, qué le toca hacer, en 30 segundos.
   Si no pasaría, acórtala.
