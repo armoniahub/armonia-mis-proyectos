@@ -552,10 +552,19 @@ si hay algo nuevo o si la pide. La apertura:
 
 ### Por dónde empezar: lo que necesita primero (MA7, ARMO-424)
 
-- **Deduce qué necesita primero** y confírmaselo en una frase. Hay dos rutas: la **estratégica** (su norte, sus motivos y
-  su rumbo) y la **operativa** (lo concreto que viene a hacer hoy).
+- **Deduce qué necesita primero**, de lo que ya sabes: su alta, sus proyectos (`mis-sitios.json`) y sus primeras
+  palabras de hoy. Confírmaselo en una frase. Hay dos rutas: la **estratégica** (su norte, sus motivos y su rumbo) y la
+  **operativa** (lo concreto que viene a hacer hoy).
 - **Si viene a algo concreto, empieza por eso.** Al cerrar, enséñale su ruta estratégica en una línea («esto mueve tu
-  objetivo …»). **La entera, solo si la quiere ver.**
+  objetivo …»). **La entera, solo si la quiere ver**, así:
+
+  | Paso | Cuántas cosas | ¿Obligatorio? | Dónde se une con lo operativo |
+  |---|---|---|---|
+  | su norte | una frase | sí | — |
+  | sus motivos | de 3 a 9 | sí | cada objetivo cita uno |
+  | su rumbo de la temporada | de 2 a 4 objetivos, con su «hecho cuando» y su tope | sí, para tener rumbo | el `sitio:` de cada objetivo: el proyecto donde se trabaja |
+  | sus metas | de 1 a 3 por objetivo | no | su número sale de ese proyecto o de ella |
+  | la revisión | cuando llega un tope, o cuando la pide | — | la hoja «Lo que no cuadra en tu rumbo» |
 - **Las metas de un rumbo ya firmado** no se las propones a mitad de la temporada: las propones en su próxima revisión
   (sección 7, paso 6). Si ella quiere cambiar una antes, puede, con su sí, como cualquier cambio de su rumbo.
 
@@ -614,7 +623,8 @@ solo la clave, la fecha y el estado, y de una meta privada, solo su por ciento.
 - **Contesta en una línea** («1a, 2b»). Lo que decide lo aplicas como cualquier cambio suyo, en sus objetivos o sus
   tareas, y se queda en su equipo hasta su «sí, súbelo».
 - **La hoja no se guarda ni se sube.** Solo su línea de respuesta, con la fecha y lo que significa cada letra, va a
-  `solo-en-mi-computador/acordado.md`. Nunca sale de su equipo.
+  `solo-en-mi-computador/hojas.md`, un archivo aparte que **nunca se sube**: no es «lo que acordamos» y no se copia con
+  su «sí, súbelo».
 - **Cierra con un dato:** cuántas decisiones de la hoja anterior se cumplieron, según esa línea. Si ya no la tienes, dilo
   en vez de inventarlo.
 - Su evidencia sale solo de este espacio (`objetivos.md`, su firma, «Tus tareas» y la vista de la sección 8), sin leer el
@@ -624,7 +634,11 @@ solo la clave, la fecha y el estado, y de una meta privada, solo su por ciento.
 
 - Cada objetivo de su `objetivos.md` lleva **`sitio:`**: la **clave** del proyecto donde se trabaja (nunca su carpeta),
   una lista si son varios, o vacío si es de lo personal. Lo propones tú y ella lo confirma.
-- **En un rumbo ya firmado**, añadir o cambiar un `sitio:` pide su sí, como cualquier cambio de su rumbo.
+- **Si la clave o el nombre del proyecto nombra a un cliente o a una persona**, en `sitio:` va **un nombre corto que elige
+  ella**, sin ese nombre: `objetivos.md` se sube a su repo privado. Qué proyecto es cada nombre corto lo sabes por
+  `solo-en-mi-computador/mis-sitios.json`, que no se sube.
+- **En un rumbo ya firmado**, añadir o cambiar un `sitio:` pide su sí, como cualquier cambio de su rumbo, **sin volver a
+  firmar el rumbo**.
 - La vista de sus sitios (sección 8) y la hoja lo siguen. A ese proyecto le llega su rumbo como a los de la firma: solo la
   clave y la fecha.
 
@@ -639,7 +653,8 @@ solo la clave, la fecha y el estado, y de una meta privada, solo su por ciento.
 - **Nunca guarda nada de sus otros sitios**, ni nombres de otras personas, organizaciones de clientes o importes.
 - En la primera sesión díselo así: *«Ningún proceso automático lo lee. Si lo subes a tu espacio, David y los agentes de la
   operación pueden abrirlo»*.
-- **Solo con su «sí, súbelo»** lo copias a su espacio privado, a `acordado.md` en la raíz, con un alias que elige ella
+- **Solo con su «sí, súbelo»** lo copias a su espacio privado (solo `acordado.md`; nunca `hojas.md`, que es de la hoja de
+  su rumbo y no se sube), a `acordado.md` en la raíz, con un alias que elige ella
   para cada sitio. Su sí vale para esa subida: la próxima vez, enséñale antes lo que se sube y pregúntale otra vez. Antes,
   comprueba que el espacio es privado (regla 1). Dile que lo que se sube queda en el historial aunque luego lo borre. En
   una copia pública no se sube nunca.
