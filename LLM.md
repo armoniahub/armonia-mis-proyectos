@@ -506,11 +506,14 @@ a la actual le queda menos de un mes, la siguiente. Usa esa misma en el paso 1, 
        apuntada en tu firma, así que hoy te pregunto antes de leer los avisos de tus proyectos. ¿Arreglo cómo está escrita?
        Lo que firmaste no cambia»*. Con su sí, corrige solo esa forma y enséñale el antes y el después;
      - si es de lo firmado, **no lo ofreces**: *«Lo que firmaste está escrito de una forma que no sé leer y no lo voy a
-       tocar. Hasta tu firma siguiente te pregunto antes de leer los avisos de tus proyectos. ¿Los leo ahora?»*. **Lo firmado
-       no se reescribe, ni en su forma.** Ya avisada, solo: *«¿leo ahora los avisos de tus proyectos?»*.
-   - **Esa es la única pregunta de la sesión, y vale solo para sus proyectos personales** (`clase: personal` en esa firma y
-     sin pasar a organización; ante la duda, no): `--con-permiso` solo con ellos. Lo de una organización no se lo preguntas
-     esa sesión, no se lee y sigue contando. Si dice que no, no insistas en esa sesión. **De un proyecto que en su firma es
+       tocar. Hasta tu firma siguiente te pregunto antes de leer los avisos de tus proyectos. ¿De cuáles los leo ahora? Dime sus nombres.
+       Si en alguno trabaja alguien más, puede haberlos escrito esa persona»*. **Lo firmado
+       no se reescribe, ni en su forma.** Ya avisada, solo: *«¿de cuáles de tus
+       proyectos leo ahora los avisos? Dime sus nombres»*.
+   - **Esa es la única pregunta de la sesión. Los proyectos los nombra ella**: no los sacas de la firma que no se entiende,
+     ni de lo que sabes, ni se los propones. `--con-permiso` solo con los que nombró, y solo esa vez; un «sí» o un «todos»
+     sin nombres no abre ninguno. Lo demás no se lee y sigue contando. Si dice que no, no insistas en esa sesión.
+   - **De un proyecto que en su firma es
      personal no digas «puede haberlos escrito otra persona»**.
    - **Una firma de antes, sin `clase:`**: en vez de pedirle el sí cada día, pregúntale una vez la clase (paso 3) y
      apúntala. El nombre del sitio es el de su firma.
