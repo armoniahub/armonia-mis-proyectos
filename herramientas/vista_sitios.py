@@ -567,9 +567,13 @@ def personales_de_la_firma(ruta) -> tuple[set, str]:
     """(nombres, aviso): los sitios que la firma da por personales. Lista cerrada: solo se acepta la forma exacta de la
     plantilla (guía, sección 7, paso 3), con sus claves una sola vez. Cualquier otra línea de la cabecera, o nombrar
     pasa-a-organizacion fuera de su línea (también después de la cabecera y en un comentario), cierra todo a organización."""
-    def cierra(por: str) -> tuple[set, str]:
-        return set(), f"{por}: todo cuenta como organización"
+    texto = None
     p = Path(ruta)
+
+    def cierra(por: str, donde=None) -> tuple[set, str]:
+        linea = next((f" (línea {n})" for n, l in enumerate(re.split(r"\r\n|\r|\n", texto), 1) if donde(l)), "") if donde else ""
+        huella = f" · huella {hashlib.sha256(texto.encode('utf-8')).hexdigest()[:12]}" if texto is not None else ""
+        return set(), f"{por}{linea}: todo cuenta como organización{huella}"
     try:
         if _lleva_fuera(p) or not p.is_file():
             return cierra("la firma no está o es un enlace")
@@ -577,7 +581,7 @@ def personales_de_la_firma(ruta) -> tuple[set, str]:
     except (OSError, UnicodeError):
         return cierra("la firma no se puede leer")
     if _NO_IMPRIMIBLE.search(texto) or _SALTOS_RAROS.search(texto) or _INVISIBLE.search(texto):
-        return cierra("la firma lleva caracteres raros")
+        return cierra("la firma lleva caracteres raros", lambda l: _NO_IMPRIMIBLE.search(l) or _SALTOS_RAROS.search(l) or _INVISIBLE.search(l))
     lineas = re.split(r"\r\n|\r|\n", texto)
     if lineas[0] != "---" or "---" not in lineas[1:]:
         return cierra("la firma no tiene su cabecera")
@@ -616,7 +620,7 @@ def personales_de_la_firma(ruta) -> tuple[set, str]:
         if m.group("clase"):
             sitios[nombre] = m.group("clase")
     if _pegado(texto).count("pasaaorganiz") != veces_pasa:
-        return cierra("la firma nombra pasa-a-organizacion fuera de su línea")
+        return cierra("la firma nombra pasa-a-organizacion fuera de su línea", lambda l: "pasaaorganiz" in _pegado(l) and not _F_PASA.fullmatch(l))
     if any(x.casefold() not in (s.casefold() for s in sitios) for x in pasan):
         return cierra("pasa-a-organizacion nombra un sitio que no está en la firma")
     fuera = {x.casefold() for x in pasan}

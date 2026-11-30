@@ -361,11 +361,19 @@ a la actual le queda menos de un mes, la siguiente. Usa esa misma en el paso 1, 
      - sitio: "la clave del sitio, nunca su carpeta"
        cuelga-de: persona   # persona | la clave del sitio del que cuelga
        clase: personal      # personal (lo lleva sola) | organizacion (con otras personas) | sin-decidir; ante la duda, organizacion
-       bandeja: ""          # la ruta de su bandeja humana en su computador (paso 5); vacía hasta saberla
+       bandeja: ""          # la ruta de su bandeja humana en su computador, con / (paso 5); vacía hasta saberla
    adoptados: []            # apuntado después (no firmado), los proyectos que pidió adoptar, con sitio, clase y bandeja
    trato-aparte: ninguno    # o qué vale solo para ella, en una frase
    ---
    ```
+
+   **Escríbela con esa forma exacta**, para que la herramienta la entienda (paso 7): cada valor en una línea; la frase,
+   entre comillas dobles, y si ella dijo comillas dobles, entre simples; la ruta de `bandeja:`, con `/`; nada más. **Antes
+   de que firme**, enséñale su frase en la forma que se lee, y la dice o la elige ella así: no cambies lo que dijo sin
+   que lo vea. Si va en varias líneas, lleva las dos comillas o un emoji compuesto, o dice «pasa a organización», díselo; si
+   la quiere así, va tal cual, y los avisos de sus proyectos se leerán con su sí.
+   **Después de escribir o apuntar algo en la firma**, ejecuta la orden del paso 7 y mira que no avise de la firma,
+   antes de darla por firmada.
 
    **Sin su frase literal no se escribe nada.** La frase va tal cual; si nombra a otras personas o lleva importes,
    pídele decirla sin eso: en `decisiones/` no van.
@@ -446,7 +454,8 @@ a la actual le queda menos de un mes, la siguiente. Usa esa misma en el paso 1, 
    - **Apunta en su firma la ruta de esa bandeja** (`bandeja:` de ese sitio): es una ruta, no un contenido, y la vista
      de la sección 8 la lee de ahí. En una firma ya hecha **solo se añaden** `bandeja:` de cada sitio, `adoptados:` y la
      `clase:` que falte (marcado «apuntado después, no firmado»); nunca se tocan `frase:`, `sitios:` ni su orden, ni una
-     `clase:` firmada. Dile qué apuntaste.
+     `clase:` firmada. Dile qué apuntaste. «Apuntado después» va solo al final de la línea, y la ruta con `/`, así:
+     `bandeja: "C:/mi-proyecto/inbox"   # apuntado después, no firmado`
    - **Un proyecto personal que deja de serlo** (entra otra persona): con su sí, pasa a organización en cualquier momento,
      apuntado en su firma, **en la cabecera, justo antes del `---` que la cierra**, en una sola línea:
      `pasa-a-organizacion: [{sitio: CLAVE, desde: AAAA-MM-DD}]`, sin tocar lo firmado. No lo nombres en ningún otro sitio de
@@ -488,7 +497,23 @@ a la actual le queda menos de un mes, la siguiente. Usa esa misma en el paso 1, 
 
      `--personal`, por cada sitio con `clase: personal` en su firma **y que no esté en `pasa-a-organizacion:`**; los demás cuentan como organización. **La herramienta lo comprueba en
      `--firma`** (el archivo de `decisiones/`): solo entiende la forma exacta de la plantilla de la firma (cada valor en una
-     línea; una ruta con `/`). Sin ella, o con una línea que no es de esa forma, **todo** cuenta como organización, y dice cuál. El nombre del sitio es el de su firma.
+     línea; una ruta con `/`). Sin ella, o con una línea que no es de esa forma, **todo** cuenta como organización, y dice cuál.
+   - **Si avisa de la firma, se cierran todos los sitios de esa firma**, no solo uno. Dile el motivo de verdad (*«no
+     entiendo la forma de tu firma en {archivo}, línea {n}»*), una sola vez por firma: apunta la `huella` que da el aviso, y
+     nada más, en `solo-en-mi-computador/firmas-avisadas.md`; con esa huella ahí no se lo repites, y si la firma cambia, sí.
+     Según lo que falle:
+     - si es la forma de algo que **no** es de lo firmado (lo apuntado después), ofrécele arreglarla: *«No entiendo una línea
+       apuntada en tu firma, así que hoy te pregunto antes de leer los avisos de tus proyectos. ¿Arreglo cómo está escrita?
+       Lo que firmaste no cambia»*. Con su sí, corrige solo esa forma y enséñale el antes y el después;
+     - si es de lo firmado, **no lo ofreces**: *«Lo que firmaste está escrito de una forma que no sé leer y no lo voy a
+       tocar. Hasta tu firma siguiente te pregunto antes de leer los avisos de tus proyectos. ¿Los leo ahora?»*. **Lo firmado
+       no se reescribe, ni en su forma.** Ya avisada, solo: *«¿leo ahora los avisos de tus proyectos?»*.
+   - **Esa es la única pregunta de la sesión, y vale solo para sus proyectos personales** (`clase: personal` en esa firma y
+     sin pasar a organización; ante la duda, no): `--con-permiso` solo con ellos. Lo de una organización no se lo preguntas
+     esa sesión, no se lee y sigue contando. Si dice que no, no insistas en esa sesión. **De un proyecto que en su firma es
+     personal no digas «puede haberlos escrito otra persona»**.
+   - **Una firma de antes, sin `clase:`**: en vez de pedirle el sí cada día, pregúntale una vez la clase (paso 3) y
+     apúntala. El nombre del sitio es el de su firma.
    - **De un sitio personal, lo lees entero**: es de ella misma.
    - **De una organización, solo con su sí**, porque lo pueden haber escrito otras personas. La herramienta dice cuántos
      hay y de qué fecha: de cada uno lee solo la cabecera. Pregúntaselo así: *«En {tu proyecto, como lo
