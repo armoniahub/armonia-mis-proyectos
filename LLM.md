@@ -541,7 +541,12 @@ a la actual le queda menos de un mes, la siguiente. Usa esa misma en el paso 1, 
      proyecto} está en otra carpeta que la que firmaste (o en tu firma no pone ninguna). Por eso, hasta tu firma siguiente, te
      pregunto antes de leer sus avisos»*. Apunta la clave de la firma y la del proyecto, y nada más, en
      `solo-en-mi-computador/firmas-avisadas.md`. **No le ofrezcas cambiar una `bandeja:` firmada.** Después, la pregunta de una
-     organización (abajo), sin decir que lo escribió otra persona: *«¿los leo ahora para contártelos?»*.
+     organización (abajo), con su frase de siempre: *«Puede haberlos escrito otra persona»*, sin condicional.
+   - **Si avisa de que la bandeja de un proyecto no se entiende**, ninguno se lee sin su sí. El motivo es ese, y **no que compartan
+     carpeta**. Explícaselo una vez por cada firma y en cada computador, como el anterior, y pregúntale por un proyecto: *«No
+     entiendo dónde está la carpeta de {proyecto}, así que no sé si es la misma que esta. Puede haberlos escrito otra persona. Si
+     quieres que los lea, dime el nombre: {este}»*. Ese mensaje nombra dos, así que un «sí» a secas no basta. **Nunca le pidas el
+     del que no se entiende para leer otro**, y el sí a uno no abre el otro.
    - **Con ese aviso**, la línea final de la herramienta («De una organización…») no se la repites tal cual; y el id de uno
      ya tratado cambia y vuelve a salir una vez: no se lo cuentes como nuevo.
    - **Una firma de antes, sin `clase:`**: en vez de pedirle el sí cada día, pregúntale una vez la clase (paso 3) y

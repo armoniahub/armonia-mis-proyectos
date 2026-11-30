@@ -723,7 +723,8 @@ def _resolver(ruta, absoluta: bool):
 
 
 def sin_resolver(firma: dict) -> set:
-    """Los sitios de la firma que no son personales y tienen una `bandeja:` escrita que no se puede resolver (2.5)."""
+    """Los sitios de la firma que no son personales y tienen una `bandeja:` escrita que no se puede resolver. Con uno así, ningún
+    sitio se lee sin permiso (2.5 bis), pero nunca se pide el suyo para leer otro."""
     malos = set()
     for n, (personal, bandeja) in firma.items():
         c = _resolver(bandeja, True)
@@ -735,10 +736,10 @@ def sin_resolver(firma: dict) -> set:
 def decidir_por_carpeta(sitios: list, personales: set, permisos: set, firma: dict) -> dict:
     """{nombre: (sin permiso, entero, los que tocan su carpeta)}. Manda lo más restrictivo: sin permiso, solo si la firma se
     entiende, su `bandeja:` es esa misma carpeta y TODOS los que la tocan, en la firma o en la orden, son personales. Si no,
-    hace falta el permiso de todos los que la tocan. Los de sin_resolver() tocan todas."""
+    hace falta el permiso de todos los que la tocan. Con alguno de sin_resolver(), ninguno se lee sin permiso."""
     malos = sin_resolver(firma)
     orden = {n: _resolver(b, False) for n, b in sitios}
-    firmadas = {n: _resolver(b, True) for n, (_, b) in firma.items()}
+    firmadas = {n: None if n in malos else _resolver(b, True) for n, (_, b) in firma.items()}
 
     def suyo(n) -> bool:
         if not firma.get(n, (False, ""))[0]:
@@ -749,8 +750,8 @@ def decidir_por_carpeta(sitios: list, personales: set, permisos: set, firma: dic
 
     salida = {}
     for n, c in orden.items():
-        tocan = {n} | malos | {x for d in (orden, firmadas) for x, o in d.items() if c is not None and o is not None and c.toca(o)}
-        sin_permiso = suyo(n) and all(suyo(x) for x in tocan)
+        tocan = {n} | {x for d in (orden, firmadas) for x, o in d.items() if c is not None and o is not None and c.toca(o)}
+        sin_permiso = not malos and suyo(n) and all(suyo(x) for x in tocan)
         salida[n] = (sin_permiso, sin_permiso or tocan <= permisos, tocan)
     return salida
 
@@ -871,9 +872,9 @@ def main(argv: list) -> int:
         else:
             decidido = decidir_por_carpeta(firmados + adoptados, personales, permisos, leida)
             for n in sorted(sin_resolver(leida)):
-                print(f"Aviso: la bandeja de «{n}» en la firma no se puede resolver: cuenta como que comparte todas las carpetas")
+                print(f"Aviso: la bandeja de «{n}» en la firma no se entiende: no sé si es la misma carpeta que alguna de estas, así que ninguna se lee sin su sí")
             for n in sorted(personales & set(decidido)):
-                if not decidido[n][0] and len(decidido[n][2]) == 1:
+                if not decidido[n][0] and len(decidido[n][2]) == 1 and not sin_resolver(leida):
                     print(f"Aviso: la bandeja de «{n}» en su firma no es esa carpeta (o está vacía): hace falta su sí")
             print(vista_para_el_rumbo(firmados + adoptados, personales, permisos, frozenset(tratados), leida))
             return 0
