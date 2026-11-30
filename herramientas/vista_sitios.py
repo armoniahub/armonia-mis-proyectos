@@ -31,6 +31,7 @@ import io
 import os
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 # --- bloque común: desde aquí ---
@@ -457,7 +458,7 @@ _ETIQUETAS = re.compile(r"etiquetas:[ \t]*\[([^\]]*)\](?:[ \t]+#.*)?")
 _ABRE_LISTA = re.compile(r"etiquetas:[ \t]*(?:#.*)?")
 _DE_LISTA = re.compile(r"[ \t]*-[ \t]+[\"']?para-el-rumbo[\"']?(?:[ \t]+#.*)?")
 _ID = re.compile(r"[ \t]*(?:- )?([0-9a-f]{12})[ \t]*")
-PASA = "pasa-a-organizacion"
+_INVISIBLE = re.compile("[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]")
 MARCA = "| "                                    # delante de cada línea de un texto ajeno: ninguna puede imitar a la herramienta
 _CONTROL_TEXTO = re.compile("[\x00-\x08\x0b-\x1f\x7f-\x9f\u2028\u2029\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]")
 
@@ -546,45 +547,84 @@ def leer_para_el_rumbo(carpeta, entero: bool, personal: bool = False) -> list[di
     return filas if legibles else None
 
 
+_V = r"""(?:"[^"\\]+"|'[^']+'|[^\W_][^\s"'#:,\[\]{}]*)"""           # un nombre: entre comillas, o una palabra
+_TXT = r"""(?:"[^"\\]*"|'[^']*'|[^\s"'#\[\]{}&*!|>%@`,?:-](?:(?!: | #|:$).)*)"""   # un texto en una línea
+_C = r"(?: +#.*)? *"
+_F_SUELTA = re.compile(rf"(clave|fecha|decide|frase|trato-aparte): +{_TXT}{_C}")
+_F_LISTA = re.compile(rf"(sitios|adoptados):(?P<vacia> +\[\])?{_C}")
+_F_SITIO = re.compile(rf"  - sitio: +(?P<v>{_V}){_C}")
+_F_CAMPO = re.compile(rf"    (?:(cuelga-de): +{_V}|(clase): +(?P<clase>personal|organizacion|sin-decidir)|(bandeja): +{_TXT}){_C}")
+_F_PASA_UNO = rf"\{{sitio: +{_V}, +desde: +[0-9]{{4}}-[0-9]{{2}}-[0-9]{{2}}\}}"
+_F_PASA = re.compile(rf"pasa-a-organizacion: +\[{_F_PASA_UNO}(?:, +{_F_PASA_UNO})*\]{_C}")
+
+
+def _pegado(texto: str) -> str:
+    """Solo letras y cifras, sin acentos ni mayúsculas: «Pasa_a organización» y «pasa-a-organizacion» dan lo mismo."""
+    return "".join(c for c in unicodedata.normalize("NFKD", texto).casefold() if c.isalnum())
+
+
 def personales_de_la_firma(ruta) -> tuple[set, str]:
-    """(nombres, aviso): los sitios que la firma da por personales. Cerrado ante la duda: solo `- sitio: X` con una única
-    `clase: personal` en su bloque, una sola vez, y que no salga en `pasa-a-organizacion:`. Otra forma no cuenta."""
+    """(nombres, aviso): los sitios que la firma da por personales. Lista cerrada: solo se acepta la forma exacta de la
+    plantilla (guía, sección 7, paso 3), con sus claves una sola vez. Cualquier otra línea de la cabecera, o nombrar
+    pasa-a-organizacion fuera de su línea (también después de la cabecera y en un comentario), cierra todo a organización."""
+    def cierra(por: str) -> tuple[set, str]:
+        return set(), f"{por}: todo cuenta como organización"
     p = Path(ruta)
     try:
         if _lleva_fuera(p) or not p.is_file():
-            return set(), "la firma no está o es un enlace: todo cuenta como organización"
-        lineas = re.split(r"\r\n|\r|\n", p.read_text(encoding="utf-8").lstrip("\ufeff"))
+            return cierra("la firma no está o es un enlace")
+        texto = p.read_bytes().decode("utf-8").removeprefix("\ufeff")
     except (OSError, UnicodeError):
-        return set(), "la firma no se puede leer: todo cuenta como organización"
-    if not lineas or lineas[0].strip() != "---" or "---" not in [l.strip() for l in lineas[1:]]:
-        return set(), "la firma no tiene su cabecera: todo cuenta como organización"
-    lineas = lineas[1:1 + [l.strip() for l in lineas[1:]].index("---")]
-    bloques, actual, en_pasa, pasa = [], None, False, ""
-    for l in lineas:
-        if PASA in l and not l.lstrip().startswith("#") and not l.startswith(PASA + ":"):
-            return set(), f"la firma nombra {PASA} de una forma que no sé leer: todo cuenta como organización"
-        if l[:1] not in (" ", "\t", "-", "#", ""):
-            actual, en_pasa = None, l.startswith(PASA + ":")
-        if en_pasa:
-            pasa += l + "\n"
+        return cierra("la firma no se puede leer")
+    if _NO_IMPRIMIBLE.search(texto) or _SALTOS_RAROS.search(texto) or _INVISIBLE.search(texto):
+        return cierra("la firma lleva caracteres raros")
+    lineas = re.split(r"\r\n|\r|\n", texto)
+    if lineas[0] != "---" or "---" not in lineas[1:]:
+        return cierra("la firma no tiene su cabecera")
+    fin = lineas.index("---", 1)
+    claves, sitios, campos, pasan, lista, veces_pasa = set(), {}, set(), [], None, 0
+    for n, l in enumerate(lineas[1:fin], 2):
+        mal = f"la línea {n} de la firma no tiene la forma de la plantilla"
+        if "\t" in l:
+            return cierra(mal)
+        if not l.strip(" ") or l.startswith("#"):
             continue
-        m = re.fullmatch(r"[ ]*- sitio:[ ]+(.*)", l)
+        m = _F_SUELTA.fullmatch(l) or _F_LISTA.fullmatch(l) or _F_PASA.fullmatch(l)
         if m:
-            actual = [_valor(m.group(1)), []]
-            bloques.append(actual)
-        elif l.lstrip().startswith("- "):
-            actual = None
-        elif actual is not None:
-            m = re.fullmatch(r"[ ]+clase:[ ]+(.*)", l)
-            if m:
-                actual[1].append(_valor(m.group(1)))
-    nombres = [n for n, _ in bloques]
-    return {n for n, c in bloques if n and c == ["personal"] and nombres.count(n) == 1
-            and n.lower() not in pasa.lower()}, ""
+            clave = l.split(":", 1)[0]
+            if clave in claves:
+                return cierra(f"la línea {n} de la firma repite «{clave}:»")
+            claves.add(clave)
+            lista, campos = None, {"cerrado"}
+            if m.re is _F_LISTA and not m.group("vacia"):
+                lista = clave
+            if m.re is _F_PASA:
+                veces_pasa = 1
+                pasan = [_valor(v) for v in re.findall(rf"\{{sitio: +({_V}),", l)]
+            continue
+        m = _F_SITIO.fullmatch(l) if lista else None
+        if m:
+            nombre = _valor(m.group("v"))
+            if nombre.casefold() in (s.casefold() for s in sitios):
+                return cierra(f"la línea {n} de la firma repite un sitio")
+            sitios[nombre], campos = None, set()
+            continue
+        m = _F_CAMPO.fullmatch(l) if lista and sitios and "cerrado" not in campos else None
+        if not m or m.group(1) in campos or m.group(2) in campos or m.group(4) in campos:
+            return cierra(mal)
+        campos.add(m.group(1) or m.group(2) or m.group(4))
+        if m.group("clase"):
+            sitios[nombre] = m.group("clase")
+    if _pegado(texto).count("pasaaorganiz") != veces_pasa:
+        return cierra("la firma nombra pasa-a-organizacion fuera de su línea")
+    if any(x.casefold() not in (s.casefold() for s in sitios) for x in pasan):
+        return cierra("pasa-a-organizacion nombra un sitio que no está en la firma")
+    fuera = {x.casefold() for x in pasan}
+    return {s for s, c in sitios.items() if c == "personal" and s.casefold() not in fuera}, ""
 
 
 def _valor(v: str) -> str:
-    return re.sub(r"[ \t]+#.*$", "", v).strip().strip("\"'")
+    return v[1:-1].strip() if v[:1] in ("\"", "'") else v
 
 
 def leer_tratados(ruta) -> tuple[set, str]:
