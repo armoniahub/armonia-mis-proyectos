@@ -460,11 +460,11 @@ a la actual le queda menos de un mes, la siguiente. Usa esa misma en el paso 1, 
      apuntado en su firma, **en la cabecera, justo antes del `---` que la cierra**, en una sola línea:
      `pasa-a-organizacion: [{sitio: CLAVE, desde: AAAA-MM-DD}]`, sin tocar lo firmado. No lo nombres en ningún otro sitio de
      ese archivo.
+     Desde ese momento no le dejas «tu objetivo» ni lo lees sin su sí. **Al revés, nunca** hasta la firma siguiente.
+     Dile que los «tu objetivo» que ya dejaste allí los puede ver ahora otra persona, para que los retire.
    - **La firma es el archivo entero**: antes de su primer `---` y después del que la cierra no se escribe nada, y dentro, ningún
      comentario que no sea de su plantilla o «apuntado después, no firmado». **Las notas van en `mis-proyectos/`, en otro
      archivo, o en `solo-en-mi-computador/`.** Con una nota ahí, todo se lee con su sí.
-     Desde ese momento no le dejas «tu objetivo» ni lo lees sin su sí. **Al revés, nunca** hasta la firma siguiente.
-     Dile que los «tu objetivo» que ya dejaste allí los puede ver ahora otra persona, para que los retire.
    - Al firmar la temporada siguiente, copia las bandejas de la firma anterior.
    - Un sitio que ya existía se **enlaza**, no se rehace: solo recibe su ítem.
    - **Una firma de antes, sin `clase:`**: cada sitio cuenta como organización. Puedes apuntar después su `clase:`, con su
