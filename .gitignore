@@ -6,6 +6,14 @@ solo-en-mi-computador/
 # Si el agente se equivoca de sitio, su objetivos.md tampoco se sube (en el espacio privado va en la raíz)
 /objetivos.md
 /acordado.md
+/portafolio.md
+/para-david.md
+/perfil.md
+/mapa.md
+/siguiente.md
+/decisiones/
+/mensajes/
+/fuentes/
 .claude/settings.local.json
 # Lo que deja Python al ejecutar herramientas/
 __pycache__/
