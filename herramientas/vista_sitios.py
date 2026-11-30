@@ -13,12 +13,13 @@ De cada archivo .md de la raíz de cada bandeja (sin el README) lee SOLO tres ca
 No escribe nada: la vista sale por pantalla y no se guarda. Solo usa la biblioteca estándar de Python.
 
     python -I herramientas/vista_sitios.py OBJETIVOS --para-el-rumbo --sitio NOMBRE=BANDEJA ... [--existente ...]
-                                                     [--personal NOMBRE ...] [--con-permiso NOMBRE ...] [--tratados ARCHIVO]
+                                                     [--personal NOMBRE ... --firma ARCHIVO] [--con-permiso NOMBRE ...] [--tratados ARCHIVO]
 
   --para-el-rumbo  en vez de la vista, lo que vuelve de sus sitios (la guía del agente, sección 7, paso 7): los ítems
                    pendientes con la línea `etiqueta: para-el-rumbo` en su cabecera
   --personal       un sitio de `clase: personal` en su firma: de él se imprime cada ítem entero (es de ella misma)
   --con-permiso    una organización cuyos ítems ella dijo que lees, esta vez: también se imprimen enteros
+  --firma          su última firma: un sitio es personal solo si ahí consta, y no está en pasa-a-organizacion
   --tratados       su lista de ítems ya tratados, un id por línea: esos no salen. Sin la lista, salen todos
   De una organización sin --con-permiso solo se lee la cabecera, y se dice cuántos hay y de qué fecha.
 """
@@ -26,6 +27,7 @@ from __future__ import annotations
 
 import datetime
 import hashlib
+import io
 import os
 import re
 import sys
@@ -455,6 +457,7 @@ _ETIQUETAS = re.compile(r"etiquetas:[ \t]*\[([^\]]*)\](?:[ \t]+#.*)?")
 _ABRE_LISTA = re.compile(r"etiquetas:[ \t]*(?:#.*)?")
 _DE_LISTA = re.compile(r"[ \t]*-[ \t]+[\"']?para-el-rumbo[\"']?(?:[ \t]+#.*)?")
 _ID = re.compile(r"[ \t]*(?:- )?([0-9a-f]{12})[ \t]*")
+PASA = "pasa-a-organizacion"
 MARCA = "| "                                    # delante de cada línea de un texto ajeno: ninguna puede imitar a la herramienta
 _CONTROL_TEXTO = re.compile("[\x00-\x08\x0b-\x1f\x7f-\x9f\u2028\u2029\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]")
 
@@ -480,6 +483,10 @@ def _es_para_el_rumbo(texto: str) -> bool:
 
 
 def _leer_cabecera(h) -> str:
+    return _corte(h)
+
+
+def _corte(h) -> str:
     """Solo la cabecera, línea a línea hasta el `---` que la cierra (como mucho LEER_HASTA): el texto no se toma."""
     partes, leido = [], 0
     while leido < LEER_HASTA:
@@ -495,7 +502,7 @@ def _leer_cabecera(h) -> str:
     return "".join(partes)
 
 
-def leer_para_el_rumbo(carpeta, entero: bool) -> list[dict] | None:
+def leer_para_el_rumbo(carpeta, entero: bool, personal: bool = False) -> list[dict] | None:
     """Los ítems pendientes de una bandeja con `etiqueta: para-el-rumbo`: su clave, su fecha y, solo si `entero`, su texto
     (sin caracteres de control, como mucho LEER_ENTERO_HASTA). None si la bandeja no se ve desde aquí (las mismas reglas
     que leer_bandeja: sin enlaces, sin README)."""
@@ -515,6 +522,7 @@ def leer_para_el_rumbo(carpeta, entero: bool) -> list[dict] | None:
                 continue
             with f.open(encoding="utf-8", errors="replace") as h:
                 texto = h.read(LEER_ENTERO_HASTA + 1) if entero else _leer_cabecera(h)
+                resto = h.read() if personal else ""
         except (OSError, ValueError):
             continue
         cab = _cabecera(texto[:LEER_HASTA])
@@ -526,7 +534,8 @@ def leer_para_el_rumbo(carpeta, entero: bool) -> list[dict] | None:
             continue
         clave, fecha = cab.get("jira", ""), _fecha_iso(cab.get("fecha", ""))
         fila = {"clave": clave if CLAVE.fullmatch(clave) else "sin clave", "fecha": fecha or "sin fecha",
-                "id": hashlib.sha256(f.name.encode("utf-8")).hexdigest()[:12]}
+                "id": hashlib.sha256((f.name + "\n" + (texto + resto if personal else _corte(io.StringIO(texto))))
+                                     .encode("utf-8", "replace")).hexdigest()}
         if entero:
             cortado = len(texto) > LEER_ENTERO_HASTA
             fila["texto"] = _CONTROL_TEXTO.sub("", texto[:LEER_ENTERO_HASTA].replace("\r\n", "\n")).rstrip("\n")
@@ -535,6 +544,47 @@ def leer_para_el_rumbo(carpeta, entero: bool) -> list[dict] | None:
                 fila["texto"] += "\n[… sigue: aquí solo el principio]"
         filas.append(fila)
     return filas if legibles else None
+
+
+def personales_de_la_firma(ruta) -> tuple[set, str]:
+    """(nombres, aviso): los sitios que la firma da por personales. Cerrado ante la duda: solo `- sitio: X` con una única
+    `clase: personal` en su bloque, una sola vez, y que no salga en `pasa-a-organizacion:`. Otra forma no cuenta."""
+    p = Path(ruta)
+    try:
+        if _lleva_fuera(p) or not p.is_file():
+            return set(), "la firma no está o es un enlace: todo cuenta como organización"
+        lineas = re.split(r"\r\n|\r|\n", p.read_text(encoding="utf-8").lstrip("\ufeff"))
+    except (OSError, UnicodeError):
+        return set(), "la firma no se puede leer: todo cuenta como organización"
+    if not lineas or lineas[0].strip() != "---" or "---" not in [l.strip() for l in lineas[1:]]:
+        return set(), "la firma no tiene su cabecera: todo cuenta como organización"
+    lineas = lineas[1:1 + [l.strip() for l in lineas[1:]].index("---")]
+    bloques, actual, en_pasa, pasa = [], None, False, ""
+    for l in lineas:
+        if PASA in l and not l.lstrip().startswith("#") and not l.startswith(PASA + ":"):
+            return set(), f"la firma nombra {PASA} de una forma que no sé leer: todo cuenta como organización"
+        if l[:1] not in (" ", "\t", "-", "#", ""):
+            actual, en_pasa = None, l.startswith(PASA + ":")
+        if en_pasa:
+            pasa += l + "\n"
+            continue
+        m = re.fullmatch(r"[ ]*- sitio:[ ]+(.*)", l)
+        if m:
+            actual = [_valor(m.group(1)), []]
+            bloques.append(actual)
+        elif l.lstrip().startswith("- "):
+            actual = None
+        elif actual is not None:
+            m = re.fullmatch(r"[ ]+clase:[ ]+(.*)", l)
+            if m:
+                actual[1].append(_valor(m.group(1)))
+    nombres = [n for n, _ in bloques]
+    return {n for n, c in bloques if n and c == ["personal"] and nombres.count(n) == 1
+            and n.lower() not in pasa.lower()}, ""
+
+
+def _valor(v: str) -> str:
+    return re.sub(r"[ \t]+#.*$", "", v).strip().strip("\"'")
 
 
 def leer_tratados(ruta) -> tuple[set, str]:
@@ -564,11 +614,11 @@ def vista_para_el_rumbo(sitios: list, personales: set, permisos: set, tratados: 
         personal = nombre in personales
         entero = personal or nombre in permisos
         clase = "personal" if personal else "organización"
-        filas = leer_para_el_rumbo(bandeja, entero)
+        filas = leer_para_el_rumbo(bandeja, entero, personal)
         if filas is None:
             lineas.append(f"- {nombre} ({clase}): no visible desde aquí")
             continue
-        for f in filas:                                  # el id es del sitio y del archivo: no se repite entre sitios
+        for f in filas:                                  # el id: el sitio, el archivo y su huella
             f["id"] = hashlib.sha256(f"{nombre}/{f['id']}".encode("utf-8")).hexdigest()[:12]
         filas = [f for f in filas if f["id"] not in tratados]
         filas.sort(key=lambda f: (f["fecha"] == "sin fecha", f["fecha"], _orden_clave(f["clave"])))
@@ -637,6 +687,19 @@ def main(argv: list) -> int:
         else:
             del resto[i]
             avisos_clase.append("«--tratados» va sin su archivo: salen todos")
+    firma = None
+    if "--firma" in resto:
+        i = resto.index("--firma")
+        if len(resto) > i + 1 and not resto[i + 1].startswith("-"):
+            firma = resto[i + 1]
+            del resto[i:i + 2]
+        else:
+            del resto[i]
+    if personales:
+        valen, aviso = personales_de_la_firma(firma) if firma else (set(), "--personal va sin --firma: todo cuenta como organización")
+        avisos_clase += [aviso] if aviso else []
+        avisos_clase += [] if aviso else [f"«{n}» no consta como personal en su firma: cuenta como organización" for n in sorted(personales - valen)]
+        personales &= valen
     firmados, adoptados, avisos = argumentos(resto)
     for aviso in avisos_clase + avisos:
         print(f"Aviso: {aviso}")
