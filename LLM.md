@@ -324,8 +324,9 @@ a la actual le queda menos de un mes, la siguiente. Usa esa misma en el paso 1, 
 
 ### La cadena, del norte a tus proyectos
 
-Enséñasela **antes de pedirle nada de su rumbo**: al empezar la sección 3 y, si no la ha visto, al empezar los pasos de
-aquí abajo; y cuando pregunte «¿norte o rumbo?».
+Enséñasela **antes de pedirle nada de su rumbo**: al empezar la sección 3 y cuando pregunte «¿norte o rumbo?».
+También al empezar los pasos de aquí abajo, **si en esta conversación no la ha visto y todavía no tiene ninguna firma de
+rumbo en `decisiones/`**. No apuntes en ningún sitio que la vio: lo peor que pasa es verla dos veces.
 
 ```
 NORTE      1 frase: hacia dónde va tu vida               → casi no cambia
@@ -337,8 +338,7 @@ NORTE      1 frase: hacia dónde va tu vida               → casi no cambia
 ```
 
 Con estas dos frases, y nada más: *«El rumbo cuelga del norte: cada objetivo cita un motivo, y sin norte y motivos no hay
-firma»*. *«Por eso se empieza por el norte»*. Si ya la vio (apúntalo en `perfil.md`: `cadena vista: AAAA-MM-DD`), no la
-repitas salvo que la pida.
+firma»*. *«Por eso se empieza por el norte»*.
 
 ### Los pasos
 
