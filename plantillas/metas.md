@@ -2,7 +2,7 @@
 # Las metas PRIVADAS de tu persona: las de dinero, de su familia o de un cliente (la guía del agente, sección 9).
 # Tú copias este archivo a solo-en-mi-computador/metas.md, que git ignora: NUNCA se sube.
 # En objetivos.md, cada una va solo con su id, clase: privada y, si ella quiere, su avance.
-# De aquí solo sale avance: (el por ciento), y solo si ella lo quiere: lo lee su tablero (ARMO-425) y nada más.
+# De aquí solo sale avance: (el por ciento), y solo si ella lo quiere: lo lee su tablero y nada más.
 #
 # Cada meta, con estos campos:
 #   - id: MT-2                         # el mismo id que en objetivos.md

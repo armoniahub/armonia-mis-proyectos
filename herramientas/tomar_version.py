@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tomar_version.py — que tu ESPACIO PRIVADO tome la versión nueva de la plantilla de Mis proyectos (ARMO-434).
+"""tomar_version.py — que tu ESPACIO PRIVADO tome la versión nueva de la plantilla de Mis proyectos.
 
     python herramientas/tomar_version.py --mirar     # ¿hay versión nueva? Una línea, como mucho una vez por semana
     python herramientas/tomar_version.py             # qué trae y qué cambiaría, sin tocar nada
@@ -424,7 +424,7 @@ def _main(argv=None) -> int:
     conservar = {c.replace("\\", "/") for c in a.conservar}
     tomar = {c.replace("\\", "/") for c in a.tomar} - conservar
     chocan = {r for x, r in plan if x == "choca"}
-    # H2 (decisión de arquitecto-armonia): con un choque no se escribe nada; ella decide archivo por archivo y se vuelve
+    # H2: con un choque no se escribe nada; ella decide archivo por archivo y se vuelve
     # a correr entero. Lo que decide tomar de la plantilla entra en el plan; lo que conserva, no.
     cambia = [(x, r) for x, r in plan if x in ("tomar", "crear", "borrar")] + \
              [("borrar" if r not in despues else "tomar", r) for r in sorted(chocan & tomar)]

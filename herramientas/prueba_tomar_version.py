@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""prueba_tomar_version.py — tomar_version.py con repos de juguete en un temporal (ARMO-434). Sale 1 si algo falla.
+"""prueba_tomar_version.py — tomar_version.py con repos de juguete en un temporal. Sale 1 si algo falla.
 
     python herramientas/prueba_tomar_version.py
 
@@ -37,7 +37,7 @@ def check(c, m):
 
 
 def g(raiz, *a):
-    subprocess.run(["git", "-c", "user.name=prueba", "-c", "user.email=prueba@example.test", *a], cwd=raiz, check=True,
+    subprocess.run(["git", "-c", "user.name=prueba", "-c", "user.email=prueba@localhost", *a], cwd=raiz, check=True,
                    capture_output=True)
 
 
@@ -267,7 +267,7 @@ with tempfile.TemporaryDirectory() as d:
           and tv.es_suya("Mensajes/x.md") and not tv.es_suya("Mensajes/README.md") and not tv.es_suya("LLM.md"),
           "H4: rutas con .., absolutas o con otras mayúsculas: nunca")
 
-    # ------------------------------------------------------------------ ARMO-434, segunda vuelta: un caso por guarda
+    # ------------------------------------------------------------------ segunda vuelta: un caso por guarda
     print("por lo que es en el disco")
     n, molde = 0, espacio(d, pl, "molde")
 
@@ -732,7 +732,7 @@ with tempfile.TemporaryDirectory() as d:
         correr("--raiz", str(e), "--mirar")
         check(leer("objetivos.md", e) == "mis objetivos" + NL, "la marca de «mirado», nunca a través de un enlace")
 
-print("F1 (ARQV-579): los permisos del agente en la copia de prueba y en el espacio privado")
+print("F1: los permisos del agente en la copia de prueba y en el espacio privado")
 import json  # noqa: E402
 RAIZ = AQUI.parent
 publica = json.loads((RAIZ / ".claude" / "settings.json").read_text(encoding="utf-8"))["permissions"]["deny"]

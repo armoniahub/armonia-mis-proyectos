@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""mutaciones_tomar_version.py — ARMO-434: las mutaciones de tomar_version.py, para quien verifica (ARQV-833: quien
+"""mutaciones_tomar_version.py — las mutaciones de tomar_version.py, para quien verifica (quien
 construye no corre su verificación). Cada mutación cambia UNA cosa en una copia temporal (esta carpeta no se toca) y
 corre prueba_tomar_version.py; cazada es que la prueba falle. Antes corre la prueba sin mutar: si no pasa, no muta.
 
@@ -35,7 +35,7 @@ P = pathlib.Path(__file__).resolve().parent.parent
 SALIDA = pathlib.Path(args.salida)
 CASA = pathlib.Path(tempfile.mkdtemp(prefix="mtv-casa-"))
 atexit.register(shutil.rmtree, CASA, True)
-(CASA / ".gitconfig").write_text("[user]\n\tname = p\n\temail = p@example.test\n[credential]\n\thelper =\n"
+(CASA / ".gitconfig").write_text("[user]\n\tname = p\n\temail = p@localhost\n[credential]\n\thelper =\n"
                                  "[protocol \"https\"]\n\tallow = never\n[protocol \"ssh\"]\n\tallow = never\n"
                                  "[protocol \"http\"]\n\tallow = never\n", encoding="utf-8")
 MUERTO = "http://127.0.0.1:9"
