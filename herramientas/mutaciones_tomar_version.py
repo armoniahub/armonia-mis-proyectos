@@ -6,7 +6,7 @@ corre prueba_tomar_version.py; cazada es que la prueba falle. Antes corre la pru
     python herramientas/mutaciones_tomar_version.py [--hilos N] [--salida RUTA] [nombre de mutación ...]
 
 LARGO: la prueba sin mutar tarda más de 2 minutos en Windows, así que el guion entero lleva horas. Por defecto, de una
-en una (--hilos 1). SIN DOCKER (el 30-nov, diez a la vez en un contenedor saturaron el Docker de David) y SIN RED: casa,
+en una (--hilos 1). SIN DOCKER (el 30-nov, diez a la vez en un contenedor saturaron el Docker de David) y SIN RED: HOME,
 credenciales y proxy aparte. Cada resultado se añade a --salida al terminar, y una segunda corrida se salta lo ya
 cazado, así que se puede cortar y seguir. Sale 0 solo si todas quedan cazadas.
 """
@@ -33,13 +33,13 @@ for _f in (sys.stdout, sys.stderr):
         pass
 P = pathlib.Path(__file__).resolve().parent.parent
 SALIDA = pathlib.Path(args.salida)
-CASA = pathlib.Path(tempfile.mkdtemp(prefix="mtv-casa-"))
-atexit.register(shutil.rmtree, CASA, True)
-(CASA / ".gitconfig").write_text("[user]\n\tname = p\n\temail = p@localhost\n[credential]\n\thelper =\n"
+HOME_TMP = pathlib.Path(tempfile.mkdtemp(prefix="mtv-home-"))
+atexit.register(shutil.rmtree, HOME_TMP, True)
+(HOME_TMP / ".gitconfig").write_text("[user]\n\tname = p\n\temail = p@localhost\n[credential]\n\thelper =\n"
                                  "[protocol \"https\"]\n\tallow = never\n[protocol \"ssh\"]\n\tallow = never\n"
                                  "[protocol \"http\"]\n\tallow = never\n", encoding="utf-8")
 MUERTO = "http://127.0.0.1:9"
-SIN_RED = {"HOME": str(CASA), "USERPROFILE": str(CASA), "HTTPS_PROXY": MUERTO, "https_proxy": MUERTO, "HTTP_PROXY": MUERTO,
+SIN_RED = {"HOME": str(HOME_TMP), "USERPROFILE": str(HOME_TMP), "HTTPS_PROXY": MUERTO, "https_proxy": MUERTO, "HTTP_PROXY": MUERTO,
            "http_proxy": MUERTO, "ALL_PROXY": MUERTO, "GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "never",
            "GIT_ASKPASS": "false", "PYTHONUTF8": "1"}
 BASE = {k: v for k, v in os.environ.items()
