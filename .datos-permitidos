@@ -1,0 +1,3 @@
+# Configuración del producto (los permisos del agente), no datos de prueba: el gancho no les pide la marca
+.claude/settings.json
+variante-privada/.claude/settings.json
