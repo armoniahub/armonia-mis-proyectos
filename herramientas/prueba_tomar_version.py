@@ -154,8 +154,44 @@ with tempfile.TemporaryDirectory() as d:
           "H2: si falla a mitad, todo vuelve a como estaba y no queda nada en el índice")
     check(leer("viejo.md") == "se va" + NL and leer("plantillas/metas.md") is None, "H2: lo borrado vuelve y lo creado se quita")
 
+    print("si no puede preparar el commit")
+    real_pc = tv.preparar_commit
+
+    def no_prepara(*a, **k):
+        raise RuntimeError("no se prepara, a propósito")
+
+    tv.preparar_commit = no_prepara
+    cabeza_e = salida(esp, "rev-parse", "HEAD")
+    huella = {r: (esp / r).read_bytes() for r in V1 if (esp / r).is_file()}   # todo lo de la plantilla que está en su espacio
+    rc, out = correr("--raiz", str(esp), "--aplicar", "--conservar", "plantillas/objetivos.md")
+    tv.preparar_commit = real_pc
+    check(rc == 8 and "No he podido preparar el cambio" in out and "Algo falló a mitad" not in out
+          and salida(esp, "rev-parse", "HEAD") == cabeza_e
+          and {r: (esp / r).read_bytes() for r in huella if (esp / r).is_file()} == huella
+          and not (esp / "plantillas" / "metas.md").exists()
+          and salida(esp, "status", "--porcelain", "--untracked-files=no") == "",
+          "si preparar el commit falla, para con 8 ANTES de escribir: ni un archivo tocado, ni la rama movida")
+
+    # sus ganchos de git no se ejecutan nunca (uno podría subir o colgarse): cada uno deja una marca si corre
+    marca = esp / ".git" / "corrio-un-gancho"
+    for gancho in ("reference-transaction", "post-checkout", "pre-commit", "post-commit", "post-merge", "post-index-change",
+                   "pre-auto-gc", "post-rewrite"):
+        h = esp / ".git" / "hooks" / gancho
+        h.write_text("#!/bin/sh\necho %s >> '%s'\nexit 0\n" % (gancho, marca.as_posix()), encoding="utf-8", newline="\n")
+        h.chmod(0o755)
+    g(esp, "update-ref", "refs/prueba/gancho", "HEAD")   # el gancho de verdad corre con un git normal
+    gancho_vivo = marca.exists()
+    marca.unlink(missing_ok=True)
+    subprocess.run(["git", "update-ref", "-d", "refs/prueba/gancho"], cwd=esp, capture_output=True)
+    marca.unlink(missing_ok=True)
+
     print("aplicando, conservando lo suyo")
     rc, out = correr("--raiz", str(esp), "--aplicar", "--conservar", "plantillas/objetivos.md")
+    check(gancho_vivo and not marca.exists(),
+          "con sus ganchos puestos (y que corren con un git normal), tomar_version no ejecuta ninguno")
+    for h in (esp / ".git" / "hooks").iterdir():   # fuera ya: el resto de la prueba no paga un sh por cada orden de git
+        if h.is_file() and not h.name.endswith(".sample"):
+            h.unlink()
     check(rc == 0 and "se queda el tuyo: plantillas/objetivos.md" in out, "con --conservar, aplica")
     check(leer("LLM.md").endswith("guía v2" + NL) and leer("README.md") == "privado v2" + NL, "la guía nueva y el README de la capa")
     check(leer(".gitignore") == "solo-en-mi-computador/" + NL and leer(".claude/settings.json") == "v2" + NL,
@@ -196,7 +232,13 @@ with tempfile.TemporaryDirectory() as d:
     tv.PLANTILLA, antes = (d / "no-existe").as_posix(), tv.FUENTES
     tv.FUENTES = antes | {tv.PLANTILLA.lower()}
     g(tercera, "remote", "set-url", "plantilla", tv.PLANTILLA)
-    check(correr("--raiz", str(tercera))[0] == 4, "sin red (no llega a la plantilla): lo dice y no toca nada")
+    cabeza_t = salida(tercera, "rev-parse", "HEAD")
+    for args in ((), ("--aplicar",)):
+        rc, out = correr("--raiz", str(tercera), *args)
+        check(rc == 4 and "No llego a la plantilla" in out and salida(tercera, "rev-parse", "HEAD") == cabeza_t
+              and salida(tercera, "status", "--porcelain", "--untracked-files=no") == "",
+              "sin red (no llega a la plantilla): para por ESO (si se ignora el fallo al traer, el motivo es otro) y no toca "
+              "nada%s" % (", tampoco con --aplicar" if args else ""))
     tv.PLANTILLA, tv.FUENTES = pl.as_posix(), antes
     g(tercera, "remote", "set-url", "plantilla", tv.PLANTILLA)
     escribir(tercera, "LLM.md", "sin guardar" + NL)
