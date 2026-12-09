@@ -52,7 +52,7 @@ metodo-version: null          # en tipo sugerencia o metodo: la versión de meto
 Cada mensaje de `mensajes/`, **en los dos sentidos**, sale también **como copia por correo** (decisión de
 David, para todo proyecto):
 
-- **A quién**: los mensajes que escribe tu persona, al correo de David (soporte@armoniared.com); los de
+- **A quién**: los mensajes que escribe tu persona, al correo de ArmonIA (soporte@armoniared.com); los de
   David, al correo de la persona a la que van.
 - **Asunto**: `[Mis proyectos] MSG-<número> — <tema>`. **Cuerpo**: el texto del mensaje.
 - **Cómo**, según lo que eligió tu persona (pregúntaselo la primera vez y anótalo en `mis-proyectos/perfil.md`):
