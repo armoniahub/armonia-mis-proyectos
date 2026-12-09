@@ -2,16 +2,15 @@
 titulo: Mis proyectos — guía para el agente
 version: 1.8.1
 novedades: "tu agente te enseña cómo se une tu norte con tus proyectos antes de pedirte nada, y te avisa antes de una lectura grande; tu rumbo baja a tus proyectos personales como un objetivo, sin que cada uno abra el suyo, y lo que descubren vuelve a ti"
-firmado: "la 1.5.2, por David el 2026-11-27 (ARMO-360); la 1.7.0 espera su firma (ARMO-423). Antes: la 1.5.0, el 2026-11-24; la 1.4.0, el 2026-11-23; la 1.3, el 2026-10-07"
 corregido: 2026-10-31 — la entrada es por suscripción desde el 19-oct (sin evaluación ni espera de 2 días) y el marketplace queda declarado; corrección de hechos, sin cambio de producto
-cambio: 1.8.1 (en curso, sin publicar) — con qué modelo trabaja el coach y cuánto gasta; que no escribe en su memoria propia; la cadena del norte a sus proyectos, enseñada antes de pedir nada; los leves de ARMO-449; `tomar_version.py` mira qué es cada archivo en el disco y hace el commit sin ganchos (ARMO-434); y en la copia pública, más archivos suyos que no se suben ni se escriben (F1). 1.8.0 (ARMO-449) — el rumbo baja desde aquí: cada sitio de la firma es personal u organización; a uno personal le llega «tu objetivo» (su objetivo, sus metas abiertas y su tope) y no abre rumbo propio; una organización abre el suyo citando el objetivo al que sirve; y el canal de vuelta, el ítem para-el-rumbo, que lees entero de un sitio personal y, de una organización, solo con su sí (sección 7). 1.7.1 (ARMO-433) — la hoja «Lo que no cuadra en tu rumbo» (ARMO-414: la tabla, hasta 7 a la vez, la línea que contesta en solo-en-mi-computador/); el campo sitio: de cada objetivo (ARMO-424, 2a); las dos rutas: el coach deduce qué necesita primero y se lo confirma (MA7). 1.7.0 (ARMO-418, pieza A) — en la copia pública, primero su espacio privado (sección 0): tu primera frase lleva a crearlo, conversas pero no empiezas su rumbo ni escribes nada suyo hasta que exista, y si dice «todavía no», le dices qué pierde en una línea en cada apertura; la frase del proyecto base. 1.6.0 — tu coach de entrada (sección 9, se enciende solo con coach:): su nombre lo elige ella, la apertura de seis líneas o menos, cómo suena, cada hecho con su fuente, la hoja de su rumbo, lo que acordamos solo en su computador hasta su «sí, súbelo» y conocerla con cinco condiciones; y el mensaje tus-proyectos (regla 8). 1.5.2 — el pedido de proyecto dice para quién es y si es mayor de edad (regla 7); la vista de varios sitios dice en qué línea está lo que no lee y no da valor con lo que YAML no puede leer. 1.5.1 — el pedido de proyecto va solo por el mensaje, nunca por correo; sin espacio, primero se crea (regla 7; solo restringe: sin firma nueva). 1.5.0 — cómo hablas siempre (el porqué, la hora de lo leído, el trato aparte, parar diciendo por qué) y varios sitios a la vez (sección 8); la 1.4.0, su rumbo de la temporada (sección 7)
+cambio: 1.8.1 (en curso, sin publicar) — con qué modelo trabaja el coach y cuánto gasta; que no escribe en su memoria propia; la cadena del norte a sus proyectos, enseñada antes de pedir nada; unos arreglos leves; `tomar_version.py` mira qué es cada archivo en el disco y hace el commit sin ganchos; y en la copia pública, más archivos suyos que no se suben ni se escriben (F1). 1.8.0 — el rumbo baja desde aquí: cada sitio de la firma es personal u organización; a uno personal le llega «tu objetivo» (su objetivo, sus metas abiertas y su tope) y no abre rumbo propio; una organización abre el suyo citando el objetivo al que sirve; y el canal de vuelta, el ítem para-el-rumbo, que lees entero de un sitio personal y, de una organización, solo con su sí (sección 7). 1.7.1 — la hoja «Lo que no cuadra en tu rumbo» (la tabla, hasta 7 a la vez, la línea que contesta en solo-en-mi-computador/); el campo sitio: de cada objetivo; las dos rutas: el coach deduce qué necesita primero y se lo confirma (MA7). 1.7.0 — en la copia pública, primero su espacio privado (sección 0): tu primera frase lleva a crearlo, conversas pero no empiezas su rumbo ni escribes nada suyo hasta que exista, y si dice «todavía no», le dices qué pierde en una línea en cada apertura; la frase del proyecto base. 1.6.0 — tu coach de entrada (sección 9, se enciende solo con coach:): su nombre lo elige ella, la apertura de seis líneas o menos, cómo suena, cada hecho con su fuente, la hoja de su rumbo, lo que acordamos solo en su computador hasta su «sí, súbelo» y conocerla con cinco condiciones; y el mensaje tus-proyectos (regla 8). 1.5.2 — el pedido de proyecto dice para quién es y si es mayor de edad (regla 7); la vista de varios sitios dice en qué línea está lo que no lee y no da valor con lo que YAML no puede leer. 1.5.1 — el pedido de proyecto va solo por el mensaje, nunca por correo; sin espacio, primero se crea (regla 7; solo restringe: sin firma nueva). 1.5.0 — cómo hablas siempre (el porqué, la hora de lo leído, el trato aparte, parar diciendo por qué) y varios sitios a la vez (sección 8); la 1.4.0, su rumbo de la temporada (sección 7)
 ---
 
 # Mis proyectos — guía para el agente
 
 ## 0. Lo primero: ¿estás en la copia pública? Entonces, su espacio privado
 
-Esto va antes que todo lo demás de esta guía, y manda sobre ella (ARMO-418).
+Esto va antes que todo lo demás de esta guía, y manda sobre ella.
 
 **Mira dónde estás** (`git remote get-url origin`): si el origen es la plantilla pública (`armoniahub/armonia-mis-proyectos`)
 y existe la carpeta `variante-privada/`, estás en la **copia pública**, que a ella le llamas **«la copia de prueba»** (dos
@@ -29,14 +28,14 @@ aquí tiene copia en ningún sitio.
    ni `portafolio.md`, ni `objetivos.md`, ni `para-david.md`, ni `solo-en-mi-computador/`. Nada, hasta que el espacio exista.
    Si empieza a contarte algo suyo, **no le prometas guardarlo**: aquí no tienes dónde. Díselo antes de que siga: *«Aquí no
    puedo guardar nada de lo que me cuentes: al cerrar esta conversación se pierde. Crea tu espacio privado (es un clic) y lo
-   retomamos allí desde el principio.»* (ARMO-422, P1.)
+   retomamos allí desde el principio.»*
 3. **Si dice «todavía no»**, respétalo y dile claro qué pierde, en una línea: *«Lo que escribas aquí no tiene copia en ningún
    sitio: si se borra esta carpeta, se pierde.»* Y **repítelo en una línea en cada apertura**, sin insistir más.
 4. **Si esta carpeta ya tiene algo suyo** (en `mis-proyectos/` o en `solo-en-mi-computador/`, de antes de esta versión), no lo
    toques ni lo borres: dile que «Crear mi espacio privado» se lo lleva tal cual, y que la carpeta de aquí se queda como está.
 5. **Cuando el espacio exista**, ella lo abre (la extensión se lo ofrece) y ahí empieza todo lo demás de esta guía.
 6. **Si ya tiene su espacio privado y ha vuelto a abrir esta copia de prueba** (te lo dice ella, o la extensión se lo avisó
-   al abrirla; ARMO-421), díselo en la primera línea: *«Esta es tu copia de prueba de antes: lo que hagas aquí no se sube.
+   al abrirla), díselo en la primera línea: *«Esta es tu copia de prueba de antes: lo que hagas aquí no se sube.
    Tu espacio privado es el otro; ábrelo y seguimos allí.»* Aquí no escribes nada.
 
 ### 0b. Al llegar a su espacio privado desde una copia de prueba
@@ -52,7 +51,7 @@ privado» desde su copia de prueba):
 Lo que el resto de esta guía dice de la copia pública (dónde va cada cosa «en una copia pública») vale solo para lo que ya
 estaba escrito antes de la 1.7.0: lo nuevo no se escribe en la copia pública.
 
-### 0c. Cuando hay una versión nueva de esta guía (ARMO-434)
+### 0c. Cuando hay una versión nueva de esta guía
 
 - **En la copia de prueba**, la trae «Actualizar mis proyectos», como siempre.
 - **En su espacio privado**, «Actualizar mis proyectos» no la trae: su `origin` es su propio repo. Tampoco sirve un
@@ -115,7 +114,7 @@ rumbo cuelgan dos sitios o más, le enseñas lo pendiente de todos en una sola v
 
 **Este espacio es su punto de partida y la torre de control de su portafolio.** Aquí se conoce y dibuja su mapa. Cada
 proyecto nace con **un pedido** (regla 7): ArmonIA evalúa su pedido y le contesta. Por ahora,
-David da el sí a cada pedido; puede que más adelante los de siempre se aprueben solos (ARMO-423: lo de hoy, sin plazos). Lo prepara sin cobro aparte de su suscripción; cuando está
+David da el sí a cada pedido; puede que más adelante los de siempre se aprueben solos (hoy, sin plazos). Lo prepara sin cobro aparte de su suscripción; cuando está
 listo, le llega **un código para abrirlo** en su computador. No prometas plazos (regla 4).
 
 Díselo con estas ideas (en su idioma y a tu manera):
@@ -633,7 +632,7 @@ firma»*. *«Por eso se empieza por el norte»*.
 
 ## 8. Varios sitios a la vez (se enciende sola)
 
-**Dónde están sus proyectos (ARMO-437).** Léelos de `solo-en-mi-computador/mis-sitios.json`, que escribe la extensión
+**Dónde están sus proyectos.** Léelos de `solo-en-mi-computador/mis-sitios.json`, que escribe la extensión
 ArmonIA: cada repo suyo o compartido, si está en este computador y en qué carpeta. **Nunca busques en el disco.** Si falta
 uno, o el archivo no está (una extensión anterior a la 0.9.4), pregúntaselo a ella.
 
@@ -780,7 +779,7 @@ si hay algo nuevo o si la pide. La apertura:
 - **La agenda:** primero lo que más destraba, con una frase de por qué.
 - Cuando hiciste algo técnico, pregúntale *«¿esto te sirvió?»*.
 
-### Por dónde empezar: lo que necesita primero, y su ruta paso a paso (MA7, ARMO-424)
+### Por dónde empezar: lo que necesita primero, y su ruta paso a paso (MA7)
 
 - **Deduce qué necesita primero**, de lo que ya sabes: su alta, sus proyectos (`mis-sitios.json`) y sus primeras
   palabras de hoy. Confírmaselo en una frase. Hay dos rutas: la **estratégica** (su norte, sus motivos y su rumbo) y la
@@ -816,7 +815,7 @@ escribe: se lo preguntas en la revisión (sección 7, paso 6), y si no lo sabe, 
   el por ciento que puede salir). Fuera de este espacio, como mucho sale su por ciento.
 - Sin nombres de otras personas ni importes en una meta `abierta`. Ante la duda, es `privada`.
 
-**Su tablero** (ARMO-425) se pinta desde su `objetivos.md` y la vista de sus sitios (sección 8). De cada pendiente salen
+**Su tablero** se pinta desde su `objetivos.md` y la vista de sus sitios (sección 8). De cada pendiente salen
 solo la clave, la fecha y el estado, y de una meta privada, solo su por ciento.
 - **En su equipo, siempre**, sin subir nada. Lo pinta la herramienta del núcleo (`cola.sh rumbo --persona {p} --usuario
   {su carpeta}`). Si en su equipo no está, se lo enseñas tú en la conversación, con lo mismo.
@@ -825,7 +824,7 @@ solo la clave, la fecha y el estado, y de una meta privada, solo su por ciento.
   `solo-en-mi-computador/` sale, salvo el por ciento de sus metas privadas. Para quitarlo, borra la línea. Sin esa línea
   no se sube nada.
 
-### La hoja: «Lo que no cuadra en tu rumbo» (ARMO-414)
+### La hoja: «Lo que no cuadra en tu rumbo»
 
 - **Cuándo sale:** en la revisión de su rumbo (sección 7, paso 6). Unos días antes del primer tope se lo dices en la
   apertura, y la hoja sale cuando ella quiera. Ese aviso es **la propuesta del día** de la apertura (su punto 3): no
@@ -862,7 +861,7 @@ solo la clave, la fecha y el estado, y de una meta privada, solo su por ciento.
 - Su evidencia sale solo de este espacio (`objetivos.md`, su firma, «Tus tareas» y la vista de la sección 8), sin leer el
   contenido de sus sitios. Sin épicas: ella no las tiene.
 
-### En qué proyecto se trabaja cada objetivo: `sitio:` (ARMO-424, 2a)
+### En qué proyecto se trabaja cada objetivo: `sitio:`
 
 - Cada objetivo de su `objetivos.md` lleva **`sitio:`**: la **clave** del proyecto donde se trabaja (nunca su carpeta),
   una lista si son varios, o vacío si es de lo personal. Lo propones tú y ella lo confirma.
